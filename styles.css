@@ -211,7 +211,6 @@ footer {
   justify-self: center;
 }
 
-html { scroll-snap-type: y proximity; }
 section { scroll-margin-top: 1.5rem; }
 section + section {
   border-top: 1px solid var(--metal);
@@ -220,7 +219,6 @@ section + section {
 }
 .videos { grid-template-columns: 1fr; gap: 2rem; }
 .videos iframe {
-  scroll-snap-align: center;
   justify-self: center;
   max-width: 142svh;
 }
@@ -268,5 +266,4 @@ section + section {
   filter: brightness(0);
 }
 @media(max-width: 36rem) { header small { display: none; } }
-@media(prefers-reduced-motion: reduce) { html { scroll-snap-type: none; } }
 #alternate { justify-self: center; margin-top: -1rem; font-size: .9rem; }
