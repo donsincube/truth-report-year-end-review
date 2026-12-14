@@ -12,12 +12,6 @@ theme.onclick = () => {
   try { localStorage.setItem('report-theme', root.dataset.theme); } catch {}
 };
 
-const picker = document.querySelector('#chapter');
-picker.onchange = () => {
-  if (picker.value) location.hash = 'c' + picker.value;
-  picker.selectedIndex = 0;
-};
-
 // Use the matching Short if TikTok rejects embedded playback.
 const clip = document.querySelector('#phil-clip');
 const alternate = document.querySelector('#alternate');

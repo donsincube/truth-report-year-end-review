@@ -48,7 +48,7 @@ header img {
 
 header small { text-align: right; }
 
-small, label {
+small {
   font-size: .75rem;
   font-weight: 700;
   letter-spacing: .12em;
@@ -108,7 +108,7 @@ article {
   color: var(--ink);
 }
 
-select, button {
+button {
   min-height: 2.75rem;
   padding: .65rem .9rem;
   border: 1px solid var(--slate);
@@ -117,11 +117,34 @@ select, button {
   color: var(--ink);
 }
 
-select {
-  display: block;
-  width: 100%;
-  margin-top: .4rem;
-  background: var(--paper);
+.sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+.sections a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: .6rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tr-green) 12%, transparent);
+  font-size: .94rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+.sections a:hover, .sections a:focus-visible {
+  background: var(--tr-green);
+  color: var(--graphite);
+}
+@media (max-width: 36rem) {
+  .sections { gap: .5rem; }
+  .sections a { padding-inline: .8rem; font-size: .875rem; }
 }
 
 h2 {
@@ -143,7 +166,7 @@ a {
 
 a:hover { text-decoration-color: var(--ink); }
 
-:where(a, button, select, .scroll):focus-visible {
+:where(a, button, .scroll):focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
@@ -257,7 +280,6 @@ section + section {
   --ink: #f2f5f6;
   --mist: #414d55;
 }
-[data-theme="dark"] select { background: var(--graphite); }
 [data-theme="dark"] th { background: #35424a; }
 :root:not([data-theme="dark"]) body { background: #edf0ec; color: var(--ink); }
 :root:not([data-theme="dark"]) :is(.deck,.stats span,footer) { color: #45535b; }
