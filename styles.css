@@ -68,12 +68,6 @@ h1 {
 
 .hero-accent { color: var(--tr-green); }
 
-.deck {
-  max-width: 46ch;
-  margin: 1.5rem 0 0;
-  color: var(--metal);
-  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
-}
 
 .stats {
   display: grid;
@@ -282,7 +276,7 @@ section + section {
 }
 [data-theme="dark"] th { background: #35424a; }
 :root:not([data-theme="dark"]) body { background: #edf0ec; color: var(--ink); }
-:root:not([data-theme="dark"]) :is(.deck,.stats span,footer) { color: #45535b; }
+:root:not([data-theme="dark"]) :is(.stats span,footer) { color: #45535b; }
 :root:not([data-theme="dark"]) :is(.hero small,.hero-accent) { color: #477619; }
 :root:not([data-theme="dark"]) header img {
   filter: brightness(0);
