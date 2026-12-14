@@ -2,7 +2,7 @@ const root = document.documentElement;
 const theme = document.querySelector('#theme');
 function setTheme(mode) {
   root.dataset.theme = mode;
-  theme.textContent = mode === 'dark' ? 'Light mode' : 'Dark mode';
+  theme.ariaLabel = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
 }
 let mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 try { mode = localStorage.getItem('report-theme') || mode; } catch {}
