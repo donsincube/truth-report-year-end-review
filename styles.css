@@ -1,0 +1,25 @@
+@font-face{font-family:M;src:url(montserrat.ttf);font-style:italic;font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;background:#111318;color:#f5f4ee;font:17px/1.6 system-ui}
+header,main,footer{max-width:1160px;margin:auto;padding:24px 5%}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #62636a}
+header img{width:145px}
+small,label{font:700 12px monospace;letter-spacing:.13em;text-transform:uppercase}
+.hero{padding:62px 0 32px}
+.hero small{color:#ff9e65}
+h1{font:900 italic clamp(54px,10vw,132px)/.92 M,Arial;margin:24px 0;letter-spacing:-.075em}
+h1 em{color:#ff8658}
+.deck{max-width:650px;font-size:21px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #666;padding:20px 0;gap:14px}
+.stats b{display:block;font:800 italic clamp(23px,5vw,62px) M,Arial}
+.stats span{font-size:14px}
+article{background:#f5f2e9;color:#191b20;padding:clamp(20px,5vw,65px);margin-top:28px}
+select{display:block;width:100%;padding:12px;margin-top:8px;background:white;font:inherit}
+h2{font:800 italic clamp(32px,5vw,62px)/1.05 M,Arial;letter-spacing:-.045em}
+p{max-width:76ch}
+a{color:inherit;text-underline-offset:3px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;font-size:15px}
+td,th{padding:9px;border-bottom:1px solid #aaa;text-align:left}
+button{padding:12px 20px;font:inherit;cursor:pointer}
+footer{font-size:14px}
