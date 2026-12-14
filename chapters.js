@@ -26,3 +26,31 @@ function handlePlayer(event) {
 }
 alternate.onclick = switchPlayer;
 window.addEventListener('message', handlePlayer);
+
+const nav = document.querySelector('.sections');
+const links = [...nav.querySelectorAll('a')];
+const sections = links.map(link => document.querySelector(link.hash));
+let current;
+function updateSection() {
+  const line = nav.getBoundingClientRect().bottom + 28;
+  const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+  const index = atEnd ? links.length - 1 :
+    Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= line));
+  const active = links[index];
+  if (current === active) return;
+  current?.removeAttribute('aria-current');
+  active.setAttribute('aria-current', 'location');
+  current = active;
+  if (nav.scrollWidth > nav.clientWidth) {
+    nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+  }
+}
+new ResizeObserver(() => {
+  root.style.setProperty('--nav-height', nav.offsetHeight + 'px');
+  current?.removeAttribute('aria-current');
+  current = null;
+  updateSection();
+}).observe(nav);
+window.addEventListener('scroll', updateSection, {passive: true});
+window.addEventListener('load', updateSection);
+updateSection();

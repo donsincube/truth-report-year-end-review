@@ -283,3 +283,32 @@ section + section {
 }
 @media(max-width: 36rem) { header small { display: none; } }
 #alternate { justify-self: center; margin-top: -1rem; font-size: .9rem; }
+
+html { scroll-padding-top: var(--nav-height, 5rem); }
+.sections {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding-block: .75rem;
+  background: var(--studio-paper);
+  border-bottom: 1px solid var(--mist);
+}
+.sections a[aria-current="location"] {
+  background: var(--tr-green);
+  border-color: var(--tr-green);
+  color: var(--graphite);
+}
+.sections a:not([aria-current]):is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--tr-green) 26%, transparent);
+  color: var(--ink);
+}
+@media (max-width: 60rem), (max-height: 35rem) {
+  .sections {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-inline: .35rem;
+    padding-block: .55rem;
+  }
+  .sections a { flex: none; white-space: nowrap; }
+}
