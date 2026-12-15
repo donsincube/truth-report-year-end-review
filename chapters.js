@@ -151,3 +151,40 @@ function drawSignals() {
 }
 drawSignals();
 narrow.addEventListener('change', drawSignals);
+
+// One pinned photographic layer blends adjacent stories on wide screens.
+// On phones and with reduced motion, photos travel with their own stories.
+const gallery = document.querySelector('.backdrop');
+const photos = sections.slice(1).map(section => section.querySelector('.scene'));
+const pinned = matchMedia('(min-width:701px) and (prefers-reduced-motion:no-preference)');
+function blendPhotos() {
+  if (!pinned.matches) return;
+  const height = innerHeight - nav.offsetHeight;
+  const weights = sections.slice(1).map(section => {
+    const {top, bottom} = section.getBoundingClientRect();
+    const middle = innerHeight - height / 2;
+    const position = Math.min(middle - top, bottom - middle) / (height * .68) + .5;
+    const x = Math.min(1, Math.max(0,position));
+    return x*x*(3-2*x);
+  });
+  photos.forEach((img,i) => {
+    if (weights[i] && img.loading !== 'eager') img.loading = 'eager';
+    img.style.opacity = weights[i].toFixed(3);
+  });
+}
+function layoutPhotos() {
+  photos.forEach((img,i) => {
+    if (pinned.matches) gallery.append(img);
+    else {
+      sections[i+1].prepend(img);
+      img.style.removeProperty('opacity');
+    }
+  });
+  blendPhotos();
+  updateSection();
+  progress();
+}
+pinned.addEventListener('change',layoutPhotos);
+window.addEventListener('scroll',blendPhotos,{passive:true});
+window.addEventListener('resize',blendPhotos);
+layoutPhotos();

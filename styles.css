@@ -348,13 +348,9 @@ section:nth-of-type(even) { background:var(--surface); }
 .more,.more:hover { padding:0; margin-top:1.4rem; color:inherit; background:none; border:0; flex-direction:row-reverse; gap:1rem; }
 .scene { object-fit:cover; object-position:center 35%; left:32%; width:85%; filter:grayscale(1); }
 section:has(.scene),#c4 { background:var(--deep); }
-section:has(.scene)::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#101419 32%,#101419a6 53%,transparent 83%),linear-gradient(0deg,#10141988,transparent 45%); z-index:-1; }
 section:has(.scene) .story,#c4 .story { color:white; max-width:51%; --accent:var(--green); }
 section:has(.scene) h2,#c4 h2 { font-size:clamp(3rem,7.6vw,10rem); }
 #c5 .scene { left:45%; width:55%; object-position:center 24%; }
-.vote { position:absolute; right:4%; top:50%; transform:translateY(-50%); color:var(--green); text-align:right; font-size:15vw; font-weight:900; letter-spacing:-.09em; line-height:.78; z-index:-1; }
-#c7 {background:var(--green); color:var(--deep); --accent:var(--deep)}
-#c7 .more span {background:var(--deep); color:white}
 .return {margin:2rem 6vw}
 dialog { width:min(58rem,96vw); max-width:none; margin:auto auto 0; padding:0; max-height:90dvh; overscroll-behavior:contain; background:var(--studio-paper); color:var(--ink); border:none; border-radius:1.6rem 1.6rem 0 0; }
 dialog::backdrop {background:#060b10b8; backdrop-filter:blur(6px)}
@@ -391,8 +387,6 @@ html:has(dialog[open]) {overflow:hidden}
  section:has(.scene) .story,#c4 .story {max-width:100%}
  section:has(.scene) h2,#c4 h2 {font-size:13vw}
  .scene,#c5 .scene {width:100%; left:0; height:55svh; object-position:center 25%}
- section:has(.scene)::before {background:linear-gradient(0deg,#101419 0%,transparent 100%); height:23svh; top:32svh}
- .vote {font-size:25vw; top:21svh; right:8%}
  .stats span {font-size:.75rem}
  .story small {font-size:.68rem}
  dialog {width:100vw}
@@ -408,27 +402,48 @@ html:has(dialog[open]) {overflow:hidden}
 
 .signal {fill:none; stroke:#79b538; stroke-width:1.2}
 .signal path {vector-effect:non-scaling-stroke}
-#c7 .signal {stroke:#183321}
-.scene {
-  mask-image:linear-gradient(90deg,transparent,#000 31%),
-             linear-gradient(180deg,transparent,#000 14%,#000 73%,transparent);
-  mask-composite:intersect;
+#c1 {
+  background:linear-gradient(var(--studio-paper) 74%,var(--deep));
+  padding-bottom:max(24svh,7vw);
 }
-#c5 .scene {mask-image:linear-gradient(90deg,transparent,#000 35%),
-             linear-gradient(180deg,transparent,#000 9%,#000 74%,transparent)}
-#c1 {background:linear-gradient(var(--studio-paper) 75%,var(--surface))}
-#c2,#c7 {--fade:clamp(5rem,14svh,12rem)}
-#c2 {
-  padding-bottom:max(7vw,var(--fade));
-  background:linear-gradient(var(--surface) calc(100% - var(--fade)),var(--deep));
+#c1 ~ section {
+  background:var(--deep);
+  color:white;
+  --accent:var(--green);
 }
-#c7 {
-  padding-top:max(7vw,var(--fade));
-  background:linear-gradient(var(--deep),var(--green) var(--fade));
-}
+#c1 ~ section .story {max-width:49%; color:white}
+#c1 ~ section h2.fall {font-size:clamp(2.8rem,7.5vw,10rem)}
+#c1 ~ section .story p {max-width:37ch}
+.credit {font-size:.85rem; margin-top:2rem}
 .signal {mask-image:linear-gradient(90deg,transparent 30%,#000 86%),
   linear-gradient(transparent,#000 15%,#000 78%,transparent); mask-composite:intersect}
+.backdrop {
+  position:sticky;
+  top:var(--nav-height,5rem);
+  height:0;
+  pointer-events:none;
+}
+.backdrop .scene {
+  width:70%;
+  left:30%;
+  height:calc(100svh - var(--nav-height,5rem));
+  object-position:center 30%;
+  mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.15) 20%,#000 58%),
+             linear-gradient(transparent,#000 10%,#000 83%,transparent);
+  mask-composite:intersect;
+  z-index:auto;
+}
+article:has(.backdrop img) #c1 ~ section {background:transparent}
+.return {color:white}
+article {background:var(--deep)}
+section > .scene {mask-image:linear-gradient(transparent,#000 15%,#000 72%,transparent),linear-gradient(90deg,transparent,#000 42%);mask-composite:intersect}
 @media(max-width:700px){
-  .scene,#c5 .scene {mask-image:linear-gradient(transparent,#000 11%,#000 67%,transparent)}
+  #c1 ~ section .story {max-width:100%}
+  #c1 ~ section h2.fall {font-size:13vw}
+  #c1 ~ section {overflow:visible; padding-top:46svh; padding-bottom:2rem; align-items:flex-start}
+  section > .scene,#c5 .scene {
+    top:-2svh; height:55svh;
+    mask-image:linear-gradient(transparent,#000 19%,#000 62%,transparent);
+  }
   .signal {mask-image:linear-gradient(transparent 69%,#000 88%,transparent)}
 }
