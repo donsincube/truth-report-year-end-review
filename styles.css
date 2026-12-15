@@ -323,7 +323,7 @@ main { padding:0; }
 header small { position:absolute; left:50%; transform:translateX(-50%); }
 .hero,section { position:relative; isolation:isolate; overflow:clip; }
 .hero { padding:6vh 6vw; min-height:calc(100svh - 15rem); display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
-canvas,.scene { position:absolute; inset:0; width:100%; height:100%; z-index:-2; pointer-events:none; }
+.signal,.scene { position:absolute; inset:0; width:100%; height:100%; z-index:-2; pointer-events:none; }
 h1 { font-size:clamp(3rem,12.8vw,12.5rem); line-height:.87; letter-spacing:-.075em; margin:1.6rem 0 2.6rem; }
 .begin,.more,.return { display:inline-flex; align-items:center; gap:1.8rem; font-size:1rem; font-weight:650; text-decoration:none; }
 .begin span,.more span,.close { display:grid; place-items:center; border-radius:50%; height:3rem; width:3rem; background:var(--green); color:var(--deep); font:400 1.6rem/1 Archivo; transition:transform .3s; }
@@ -397,11 +397,38 @@ html:has(dialog[open]) {overflow:hidden}
  .story small {font-size:.68rem}
  dialog {width:100vw}
 }
-canvas {mask-image:linear-gradient(90deg,transparent 28%,#000 85%)} @media(max-width:700px){canvas {mask-image:linear-gradient(0deg,#000,transparent 30%)}}
+.signal {mask-image:linear-gradient(90deg,transparent 28%,#000 85%)} @media(max-width:700px){.signal {mask-image:linear-gradient(0deg,#000,transparent 30%)}}
 .fall {word-spacing:.105em}
 .fall .word {letter-spacing:-.055em}
 @media(max-width:36rem) {
   header small {display:block; font-size:0}
   header small::after {content:'2026'; font-size:.8rem; letter-spacing:.1em}
   header small {left:63%}
+}
+
+.signal {fill:none; stroke:#79b538; stroke-width:1.2}
+.signal path {vector-effect:non-scaling-stroke}
+#c7 .signal {stroke:#183321}
+.scene {
+  mask-image:linear-gradient(90deg,transparent,#000 31%),
+             linear-gradient(180deg,transparent,#000 14%,#000 73%,transparent);
+  mask-composite:intersect;
+}
+#c5 .scene {mask-image:linear-gradient(90deg,transparent,#000 35%),
+             linear-gradient(180deg,transparent,#000 9%,#000 74%,transparent)}
+#c1 {background:linear-gradient(var(--studio-paper) 75%,var(--surface))}
+#c2,#c7 {--fade:clamp(5rem,14svh,12rem)}
+#c2 {
+  padding-bottom:max(7vw,var(--fade));
+  background:linear-gradient(var(--surface) calc(100% - var(--fade)),var(--deep));
+}
+#c7 {
+  padding-top:max(7vw,var(--fade));
+  background:linear-gradient(var(--deep),var(--green) var(--fade));
+}
+.signal {mask-image:linear-gradient(90deg,transparent 30%,#000 86%),
+  linear-gradient(transparent,#000 15%,#000 78%,transparent); mask-composite:intersect}
+@media(max-width:700px){
+  .scene,#c5 .scene {mask-image:linear-gradient(transparent,#000 11%,#000 67%,transparent)}
+  .signal {mask-image:linear-gradient(transparent 69%,#000 88%,transparent)}
 }

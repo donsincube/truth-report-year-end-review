@@ -129,30 +129,25 @@ document.querySelectorAll('.fall').forEach(title => {
   reveal.observe(title);
 });
 
-// Layered signal lines scale with each full-width scene.
-const waves = new ResizeObserver(entries => {
-  for (const {target:canvas,contentRect:{width:w,height:h}} of entries) {
-    const ratio = Math.min(devicePixelRatio,2);
-    canvas.width = w*ratio;
-    canvas.height = h*ratio;
-    const ctx = canvas.getContext('2d');
-    ctx.scale(ratio,ratio);
-    const mobile = w < 700;
-    const green = canvas.closest('#c7') ? '#183321' : '#79b538';
-    ctx.strokeStyle = green;
-    ctx.lineWidth = 1.2;
-    for(let i=0;i<68;i++){
-      const t=i/67;
-      ctx.globalAlpha = .15 + t*.52;
-      ctx.beginPath();
-      for(let k=0;k<=240;k++){
-        const x=k/240;
-        const y = mobile ? .84 + .085*Math.sin(7*x+3*t) + .09*t :
-          .62 + .16*Math.sin(7*x+2*t) + .28*Math.sin(11*x-3*t)*x - .21*x;
-        ctx.lineTo(x*w,y*h);
-      }
-      ctx.stroke();
+// Draw the signal as scalable paths, independent of display pixel density.
+const narrow = matchMedia('(max-width: 700px)');
+function drawSignals() {
+  const paths = document.createDocumentFragment();
+  for (let i = 0; i < 68; i++) {
+    const t = i / 67;
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    let d = '';
+    for (let k = 0; k <= 240; k++) {
+      const x = k / 240;
+      const y = narrow.matches ? .84 + .085*Math.sin(7*x+3*t) + .09*t :
+        .62 + .16*Math.sin(7*x+2*t) + .28*Math.sin(11*x-3*t)*x - .21*x;
+      d += (k ? 'L' : 'M') + k*5 + ' ' + (y*800).toFixed(2);
     }
+    path.setAttribute('d', d);
+    path.setAttribute('stroke-opacity', .15 + t*.52);
+    paths.append(path);
   }
-});
-document.querySelectorAll('canvas').forEach(canvas => waves.observe(canvas));
+  document.querySelectorAll('.signal').forEach(svg => svg.replaceChildren(paths.cloneNode(true)));
+}
+drawSignals();
+narrow.addEventListener('change', drawSignals);
