@@ -153,27 +153,38 @@ drawSignals();
 narrow.addEventListener('change', drawSignals);
 
 // One pinned photographic layer blends adjacent stories on wide screens.
-// On phones and with reduced motion, photos travel with their own stories.
+// On phones the drift offsets part of the normal scrolling motion.
 const gallery = document.querySelector('.backdrop');
 const photos = sections.slice(1).map(section => section.querySelector('.scene'));
 const pinned = matchMedia('(min-width:701px) and (prefers-reduced-motion:no-preference)');
+const motion = matchMedia('(prefers-reduced-motion:no-preference)');
 function blendPhotos() {
-  if (!pinned.matches) return;
-  const height = innerHeight - nav.offsetHeight;
-  const weights = sections.slice(1).map(section => {
-    const {top, bottom} = section.getBoundingClientRect();
-    const middle = innerHeight - height / 2;
-    const position = Math.min(middle - top, bottom - middle) / (height * .68) + .5;
-    const x = Math.min(1, Math.max(0,position));
-    return x*x*(3-2*x);
-  });
+  if (!motion.matches) return;
+  const bar = nav.offsetHeight;
+  const height = Math.max(1, innerHeight - bar);
+  const middle = bar + height / 2;
+  const fixed = pinned.matches;
+  const bounds = sections.slice(1).map(section => section.getBoundingClientRect());
   photos.forEach((img,i) => {
-    if (weights[i] && img.loading !== 'eager') img.loading = 'eager';
-    img.style.opacity = weights[i].toFixed(3);
+    const {top, bottom} = bounds[i];
+    if (fixed) {
+      const position = Math.min(middle - top, bottom - middle) / (height * .68) + .5;
+      const x = Math.min(1, Math.max(0,position));
+      if (x && img.loading !== 'eager') img.loading = 'eager';
+      img.style.opacity = (x*x*(3-2*x)).toFixed(3);
+      if (!x) return;
+    } else if (top > innerHeight || bottom < 0) return;
+
+    // Keep the feathered edges clear of the copy, even on tall displays.
+    const travel = fixed ? (top + bottom) / 2 - middle : bar - top;
+    const limit = fixed ? Math.min(42, height * .055) : Math.min(18, height * .024);
+    const offset = limit * Math.tanh(travel * (fixed ? .105 : .065) / limit);
+    img.style.transform = 'translate3d(0,' + offset.toFixed(2) + 'px,0)';
   });
 }
 function layoutPhotos() {
   photos.forEach((img,i) => {
+    img.style.removeProperty('transform');
     if (pinned.matches) gallery.append(img);
     else {
       sections[i+1].prepend(img);
@@ -185,6 +196,7 @@ function layoutPhotos() {
   progress();
 }
 pinned.addEventListener('change',layoutPhotos);
+motion.addEventListener('change',layoutPhotos);
 window.addEventListener('scroll',blendPhotos,{passive:true});
 window.addEventListener('resize',blendPhotos);
 layoutPhotos();
