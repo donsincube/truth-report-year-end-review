@@ -155,7 +155,8 @@ narrow.addEventListener('change', drawSignals);
 // One pinned photographic layer blends adjacent stories on wide screens.
 // On phones the drift offsets part of the normal scrolling motion.
 const gallery = document.querySelector('.backdrop');
-const photos = sections.slice(1).map(section => section.querySelector('.scene'));
+const photoSections = sections.filter(section => section.querySelector('.scene'));
+const photos = photoSections.map(section => section.querySelector('.scene'));
 const pinned = matchMedia('(min-width:701px) and (prefers-reduced-motion:no-preference)');
 const motion = matchMedia('(prefers-reduced-motion:no-preference)');
 function blendPhotos() {
@@ -164,7 +165,7 @@ function blendPhotos() {
   const height = Math.max(1, innerHeight - bar);
   const middle = bar + height / 2;
   const fixed = pinned.matches;
-  const bounds = sections.slice(1).map(section => section.getBoundingClientRect());
+  const bounds = photoSections.map(section => section.getBoundingClientRect());
   photos.forEach((img,i) => {
     const {top, bottom} = bounds[i];
     if (fixed) {
@@ -187,7 +188,7 @@ function layoutPhotos() {
     img.style.removeProperty('transform');
     if (pinned.matches) gallery.append(img);
     else {
-      sections[i+1].prepend(img);
+      photoSections[i].prepend(img);
       img.style.removeProperty('opacity');
     }
   });

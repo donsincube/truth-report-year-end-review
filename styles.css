@@ -447,3 +447,18 @@ section > .scene {mask-image:linear-gradient(transparent,#000 15%,#000 72%,trans
   }
   .signal {mask-image:linear-gradient(transparent 69%,#000 88%,transparent)}
 }
+
+#c1 ~ section#c8 {
+  padding:clamp(4rem,8vw,9rem) 6vw;
+  background:linear-gradient(180deg,transparent,var(--deep) 15%);
+  align-items:center;
+}
+.closing {width:min(100%,72rem);margin:auto}
+.closing small {color:var(--green)}
+.closing h2 {margin:1.4rem 0 2rem;color:var(--green)}
+.closing p {max-width:66ch;font-size:clamp(1.05rem,1.55vw,1.5rem);line-height:1.55}
+.closing .more:focus-visible {outline-color:var(--green)}
+@media(min-width:961px) and (max-width:1190px) {
+  .sections {flex-wrap:nowrap;overflow-x:auto;justify-content:safe center}
+  .sections a {flex:none}
+}
