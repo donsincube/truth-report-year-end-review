@@ -100,10 +100,10 @@ deepLink();
 const reveal = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
-    entry.target.classList.add('land');
+    requestAnimationFrame(() => entry.target.classList.add('land'));
     reveal.unobserve(entry.target);
   });
-}, {threshold:.25});
+}, {threshold:0});
 document.querySelectorAll('.fall').forEach(title => {
   title.setAttribute('aria-label', title.innerText.replace(/\s+/g,' '));
   let index = 0;
@@ -118,7 +118,7 @@ document.querySelectorAll('.fall').forEach(title => {
         for (const letter of token) {
           const span = document.createElement('span');
           span.textContent = letter;
-          span.style.setProperty('--delay', (index++ * 30) + 'ms');
+          span.style.setProperty('--delay', (index++ * 17) + 'ms');
           word.append(span);
         }
         return word;
