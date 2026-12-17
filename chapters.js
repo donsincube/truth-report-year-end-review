@@ -12,21 +12,6 @@ theme.onclick = () => {
   try { localStorage.setItem('report-theme', root.dataset.theme); } catch {}
 };
 
-// Use the matching Short if TikTok rejects embedded playback.
-const clip = document.querySelector('#phil-clip');
-const alternate = document.querySelector('#alternate');
-function switchPlayer() {
-  clip.src = 'https://www.youtube-nocookie.com/embed/3QYtQ0Bcbo0';
-  alternate.hidden = true;
-  window.removeEventListener('message', handlePlayer);
-}
-function handlePlayer(event) {
-  if (event.origin !== 'https://www.tiktok.com' || event.source !== clip.contentWindow) return;
-  if (event.data?.['x-tiktok-player'] && event.data.type === 'onPlayerError') switchPlayer();
-}
-alternate.onclick = switchPlayer;
-window.addEventListener('message', handlePlayer);
-
 const nav = document.querySelector('.sections');
 const links = [...nav.querySelectorAll('a')];
 const sections = links.map(link => document.querySelector(link.hash));
@@ -76,15 +61,14 @@ for (const section of sections) {
     if (event.target === dialog && event.clientY < dialog.getBoundingClientRect().top) dialog.close();
   });
   dialog.addEventListener('close', () => {
-    dialog.querySelectorAll('iframe').forEach(frame => { frame.src = frame.src; });
     progress();
   });
 }
 document.querySelector('a[href="#vigil"]').onclick = event => {
   event.preventDefault();
-  event.target.closest('dialog').close();
-  const video = document.querySelector('#vigil');
-  openTray(video.closest('dialog'), video);
+  event.currentTarget.closest('dialog').close();
+  const target = document.querySelector('#vigil');
+  openTray(target.closest('dialog'), target);
 };
 function deepLink() {
   const target = document.getElementById(location.hash.slice(1));
