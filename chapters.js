@@ -17,26 +17,42 @@ const links = [...nav.querySelectorAll('a')];
 const sections = links.map(link => document.querySelector(link.hash));
 let current;
 const header = nav.closest('header');
-const drops = [...nav.querySelectorAll('.ink i')];
+const indicator = nav.querySelector('.ink i');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 function select(index, animate = true) {
   const next = links[index];
-  const prev = current || next;
+  if (animate && current === next) return;
+  const start = indicator.getBoundingClientRect();
+  const origin = nav.getBoundingClientRect();
   current?.removeAttribute('aria-current');
   next.setAttribute('aria-current', 'location');
   current = next;
-  drops.forEach((drop, i) => {
-    const start = getComputedStyle(drop).transform;
-    const end = 'translate(' + next.offsetLeft + 'px,' + (next.offsetTop + (next.offsetHeight - 22)/2) + 'px)';
-    drop.getAnimations().forEach(animation => animation.cancel());
-    drop.style.width = next.offsetWidth + 'px';
-    drop.style.transform = end;
-    if (animate && prev !== next && !reducedMotion.matches) {
-      drop.animate([{transform:start}, {transform:end}], {
-        duration: i ? 490 : 330, easing:'cubic-bezier(.34,.06,.18,1)'
-      });
-    }
-  });
+  indicator.getAnimations().forEach(animation => animation.cancel());
+  const width = next.offsetWidth;
+  const endX = next.offsetLeft;
+  const endY = next.offsetTop + (next.offsetHeight - 22) / 2;
+  const shape = (x,y,sx,sy) => `translate(${x}px,${y}px) scale(${sx},${sy})`;
+  const end = shape(endX,endY,1,1);
+  indicator.style.width = width + 'px';
+  indicator.style.transform = end;
+  if (!animate || reducedMotion.matches || !start.width) return;
+
+  // Start from the visible shape, including a move interrupted mid-flight.
+  const x = start.left + start.width / 2 - origin.left - width / 2;
+  const y = start.top + start.height / 2 - origin.top - 11;
+  const dx = endX - x;
+  const dy = endY - y;
+  const distance = Math.hypot(dx,dy);
+  if (distance < 1) return;
+  const stretch = 1 + Math.min(.28,distance / (width * 8));
+  const crossingRows = Math.abs(dy) > 10;
+  indicator.animate([
+    {transform:shape(x,y,start.width / width,start.height / 22), easing:'cubic-bezier(.4,0,.7,.65)'},
+    {offset:.35, transform:shape(x + dx*.32,y + dy*.32,crossingRows ? .88 : stretch,crossingRows ? 1.16 : 1/stretch), easing:'cubic-bezier(.15,.6,.25,1)'},
+    {offset:.8, transform:shape(endX,endY,.97,1.03), easing:'ease-out'},
+    {transform:end}
+  ], {duration:Math.min(510,310 + distance*.35)});
+
 }
 function updateSection() {
   const line = header.offsetHeight + innerHeight * .26;
