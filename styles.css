@@ -225,6 +225,9 @@ footer {
 :root:not([data-theme="dark"]) header img {
   filter: brightness(0);
 }
+:root[data-theme="dark"] header > img {
+  filter: brightness(0) invert(1);
+}
 @media(max-width: 36rem) { header small { display: none; } }
 #alternate { justify-self: center; margin-top: -1rem; font-size: .9rem; }
 
