@@ -425,3 +425,6 @@ article {background:transparent}
 .network-series li {display:grid;grid-template-columns:1fr auto;gap:.2rem .6rem;align-items:baseline;margin:.75rem 0;font-size:.95rem;font-variant-numeric:tabular-nums}
 .network-series i {grid-column:1/-1;display:block;width:var(--amount);height:.42rem;border-radius:1rem;background:#647781}
 .network-series li:first-child i {background:#477619}
+.stats {padding-bottom:1rem;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.coverage {margin:0 var(--page-gutter);padding:0 6vw 1.4rem;max-width:none;background:var(--studio-paper);border-radius:0 0 var(--card-radius) var(--card-radius);font-size:.875rem;line-height:1.45}
+@media(max-width:700px){.coverage {padding-inline:4vw}.stats span {overflow-wrap:anywhere}}
