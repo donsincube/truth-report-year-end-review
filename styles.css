@@ -368,3 +368,31 @@ header .sections a {height:32px;min-height:0;border:0;background:none;color:var(
 .bar {color:var(--ink)}
 #c1 .signal {opacity:.32}
 @media(max-width:700px){header {padding-inline:.75rem}header .sections {grid-template-columns:repeat(4,minmax(0,1fr))}header small {display:block;font-size:.69rem}header img {width:6rem}article {grid-template-columns:minmax(0,1fr)}}
+
+@media (max-width:700px) {
+  dialog {height:75vh;height:75dvh;max-height:75dvh}
+}
+.evidence {margin:2.5rem 0;padding:clamp(.85rem,3vw,2rem);background:#f7f7f5;color:#1f2933;font-family:Archivo,Arial,sans-serif;border-block:1px solid #bac2c2}
+.fig-head {display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.fig-head img {width:2.25rem;height:auto;flex:none}
+.fig-head h3 {margin:0;font-size:clamp(1.4rem,3vw,2.25rem);letter-spacing:-.04em;line-height:1.08;text-wrap:balance}
+.fig-deck,.evidence figcaption {color:#435155;font-size:.875rem;line-height:1.45}
+.evidence figcaption {padding-top:.9rem;border-top:1px solid #bac2c2}
+.months,.platforms {list-style:none;padding:0;margin:.3rem 0 1rem}
+.chart-key,.months li {display:grid;grid-template-columns:minmax(0,.9fr) repeat(2,minmax(0,1fr));gap:clamp(.4rem,2vw,1.3rem)}
+.chart-key {border-bottom:1px solid #bac2c2;padding-bottom:.45rem;font-size:.8125rem}
+.months li {padding:.36rem 0;font-size:clamp(.8125rem,2vw,1rem);line-height:1.25;font-variant-numeric:tabular-nums}
+.months li i {display:block;margin-top:.23rem;width:var(--amount);height:5px;background:#70818a}
+.months .peak i {background:#477619}
+.months .peak {color:#365716}
+.sr-unit {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.campaign-total {margin:1.5rem 0 .9rem}
+.campaign-total strong {display:block;font-size:clamp(2.6rem,7vw,5rem);line-height:1;letter-spacing:-.065em}
+.distribution {display:flex;gap:2px;height:2.1rem}
+.distribution i,.platforms i {background:#303d44}
+.distribution i:nth-child(2),.platforms li:nth-child(2) i {background:#75a841}
+.distribution i:nth-child(3),.platforms li:nth-child(3) i {background:#82929b}
+.distribution i:nth-child(4),.platforms li:nth-child(4) i {background:#b9c4c9}
+.platforms li {display:flex;align-items:center;gap:.6rem;padding:.3rem 0;font-size:clamp(.8125rem,2vw,1rem)}
+.platforms i {width:.65rem;height:.65rem}
+.platforms span {margin-left:auto;font-variant-numeric:tabular-nums}
