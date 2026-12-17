@@ -16,30 +16,45 @@ const nav = document.querySelector('.sections');
 const links = [...nav.querySelectorAll('a')];
 const sections = links.map(link => document.querySelector(link.hash));
 let current;
-function updateSection() {
-  const line = nav.getBoundingClientRect().bottom + innerHeight * .27;
-  const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
-  const index = atEnd ? links.length - 1 :
-    Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= line));
-  const active = links[index];
-  if (current === active) return;
+const header = nav.closest('header');
+const drops = [...nav.querySelectorAll('.ink i')];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function select(index, animate = true) {
+  const next = links[index];
+  const prev = current || next;
   current?.removeAttribute('aria-current');
-  active.setAttribute('aria-current', 'location');
-  current = active;
-  if (nav.scrollWidth > nav.clientWidth) {
-    nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
-  }
+  next.setAttribute('aria-current', 'location');
+  current = next;
+  drops.forEach((drop, i) => {
+    const start = getComputedStyle(drop).transform;
+    const end = 'translate(' + next.offsetLeft + 'px,' + (next.offsetTop + (next.offsetHeight - 22)/2) + 'px)';
+    drop.getAnimations().forEach(animation => animation.cancel());
+    drop.style.width = next.offsetWidth + 'px';
+    drop.style.transform = end;
+    if (animate && prev !== next && !reducedMotion.matches) {
+      drop.animate([{transform:start}, {transform:end}], {
+        duration: i ? 490 : 330, easing:'cubic-bezier(.34,.06,.18,1)'
+      });
+    }
+  });
 }
+function updateSection() {
+  const line = header.offsetHeight + innerHeight * .26;
+  let row = sections.findLastIndex(section => section.getBoundingClientRect().top <= line);
+  if (scrollY + innerHeight >= root.scrollHeight - 2) row = sections.length - 1;
+  row = Math.max(0,row);
+  const rowTop = sections[row].offsetTop;
+  const first = sections.findIndex(section => section.offsetTop === rowTop);
+  const index = sections[links.indexOf(current)]?.offsetTop === rowTop ? links.indexOf(current) : first;
+  if (links[index] !== current) select(index);
+}
+links.forEach((link,index) => link.addEventListener('click', () => select(index)));
+window.addEventListener('scroll', updateSection, {passive:true});
 new ResizeObserver(() => {
-  root.style.setProperty('--nav-height', nav.offsetHeight + 'px');
-  current?.removeAttribute('aria-current');
-  current = null;
-  updateSection();
-}).observe(nav);
-window.addEventListener('scroll', updateSection, {passive: true});
-window.addEventListener('load', updateSection);
-updateSection();
-
+  root.style.setProperty('--header-height', header.offsetHeight + 'px');
+  select(Math.max(0,links.indexOf(current)), false);
+}).observe(header);
+select(Math.max(0,links.findIndex(link => link.hash === location.hash)), false);
 const meter = document.querySelector('.meter div');
 function progress() {
   const total = root.scrollHeight - innerHeight;
@@ -50,6 +65,7 @@ window.addEventListener('resize', progress);
 progress();
 
 function openTray(dialog, target) {
+  select(sections.indexOf(dialog.closest('section')));
   dialog.showModal();
   dialog.scrollTop = target ? target.getBoundingClientRect().top - dialog.getBoundingClientRect().top - 90 : 0;
 }
@@ -81,39 +97,6 @@ function deepLink() {
 window.addEventListener('hashchange', deepLink);
 deepLink();
 
-const reveal = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    requestAnimationFrame(() => entry.target.classList.add('land'));
-    reveal.unobserve(entry.target);
-  });
-}, {threshold:0});
-document.querySelectorAll('.fall').forEach(title => {
-  title.setAttribute('aria-label', title.innerText.replace(/\s+/g,' '));
-  let index = 0;
-  function split(node) {
-    for (const child of [...node.childNodes]) {
-      if (child.nodeType !== Node.TEXT_NODE) { split(child); continue; }
-      child.replaceWith(...child.data.split(/(\s+)/).map(token => {
-        if (!token.trim()) return token;
-        const word = document.createElement('span');
-        word.className = 'word';
-        word.setAttribute('aria-hidden','true');
-        for (const letter of token) {
-          const span = document.createElement('span');
-          span.textContent = letter;
-          span.style.setProperty('--delay', (index++ * 17) + 'ms');
-          word.append(span);
-        }
-        return word;
-      }));
-    }
-  }
-  split(title);
-  reveal.observe(title);
-});
-
-// Draw the signal as scalable paths, independent of display pixel density.
 const narrow = matchMedia('(max-width: 700px)');
 function drawSignals() {
   const paths = document.createDocumentFragment();
@@ -136,52 +119,3 @@ function drawSignals() {
 drawSignals();
 narrow.addEventListener('change', drawSignals);
 
-// One pinned photographic layer blends adjacent stories on wide screens.
-// On phones the drift offsets part of the normal scrolling motion.
-const gallery = document.querySelector('.backdrop');
-const photoSections = sections.filter(section => section.querySelector('.scene'));
-const photos = photoSections.map(section => section.querySelector('.scene'));
-const pinned = matchMedia('(min-width:701px) and (prefers-reduced-motion:no-preference)');
-const motion = matchMedia('(prefers-reduced-motion:no-preference)');
-function blendPhotos() {
-  if (!motion.matches) return;
-  const bar = nav.offsetHeight;
-  const height = Math.max(1, innerHeight - bar);
-  const middle = bar + height / 2;
-  const fixed = pinned.matches;
-  const bounds = photoSections.map(section => section.getBoundingClientRect());
-  photos.forEach((img,i) => {
-    const {top, bottom} = bounds[i];
-    if (fixed) {
-      const position = Math.min(middle - top, bottom - middle) / (height * .68) + .5;
-      const x = Math.min(1, Math.max(0,position));
-      if (x && img.loading !== 'eager') img.loading = 'eager';
-      img.style.opacity = (x*x*(3-2*x)).toFixed(3);
-      if (!x) return;
-    } else if (top > innerHeight || bottom < 0) return;
-
-    // Keep the feathered edges clear of the copy, even on tall displays.
-    const travel = fixed ? (top + bottom) / 2 - middle : bar - top;
-    const limit = fixed ? Math.min(42, height * .055) : Math.min(18, height * .024);
-    const offset = limit * Math.tanh(travel * (fixed ? .105 : .065) / limit);
-    img.style.transform = 'translate3d(0,' + offset.toFixed(2) + 'px,0)';
-  });
-}
-function layoutPhotos() {
-  photos.forEach((img,i) => {
-    img.style.removeProperty('transform');
-    if (pinned.matches) gallery.append(img);
-    else {
-      photoSections[i].prepend(img);
-      img.style.removeProperty('opacity');
-    }
-  });
-  blendPhotos();
-  updateSection();
-  progress();
-}
-pinned.addEventListener('change',layoutPhotos);
-motion.addEventListener('change',layoutPhotos);
-window.addEventListener('scroll',blendPhotos,{passive:true});
-window.addEventListener('resize',blendPhotos);
-layoutPhotos();
