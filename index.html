@@ -3,9 +3,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Year in Socials | Truth Report</title>
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="media/tr-mark-ink.png">
+<script>
+try { document.documentElement.dataset.theme = localStorage.getItem('report-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}
+</script>
+<script defer src="chapters.js"></script>
 <link rel="stylesheet" href="styles.css">
 <header>
-<img src="wordmark.png" alt="Truth Report">
+<img src="wordmark.png" width="288" height="73" alt="Truth Report">
 <small>Annual review / 2026</small>
 <button id="theme" type="button" aria-label="Switch to dark mode">
 <svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -35,115 +41,130 @@
 <div class="stats">
 <div>
 <b>504K</b>
-<span>Follows and subscriptions across all platforms</span>
+<span>Followers and subscribers across all platforms</span>
 </div>
 <div>
-<b>84M</b>
+<b>85M</b>
 <span>Views across all platforms</span>
 </div>
 <div>
-<b>197K</b>
+<b>200K</b>
 <span>Website visits and counting</span>
 </div>
 </div>
-<p class="coverage">Views include Facebook, main-channel YouTube, Instagram and TikTok. X and LinkedIn report impressions. Annual views for Truth Report Clips are unverified. Website visits cover 1 January to 9 December 2026.</p>
+<p class="coverage">Updated 17 December 2026. Views combine Facebook and Instagram through 16 December, main-channel YouTube through 17 December and TikTok’s latest 365 days. Website visits run from 1 January to 17 December. Figures for 17 December are provisional.</p>
 <article>
 
-<section id="c1">
-<img class="scene" loading="lazy" decoding="async" alt="" src="media/studio.jpg">
+<section id="c1" aria-labelledby="title1">
+<img class="scene" width="822" height="456" loading="lazy" decoding="async" alt="" data-original="media/studio.jpg" src="media/studio.webp">
 <div class="story">
 <small>01 / 08　 The year in brief</small>
-<h2 class="headline">Reach and attention.</h2>
-<p>Our social channels built a combined following of 504,000 and recorded about 84 million reported views. Our website recorded 197,000 visits and 261,000 page views. These figures reflect the available reporting periods; December is incomplete.</p>
-<button class="more" aria-haspopup="dialog" aria-controls="tray1">Learn more <span aria-hidden="true">+</span></button>
+<h2 class="headline" id="title1">Reach and attention.</h2>
+<p>Our social channels built a combined following of 504,000 and recorded about 85 million reported views. Our website recorded 200,000 visits and 265,000 page views. These figures reflect the available reporting periods; December is incomplete.</p>
+<a class="more" href="#tray1" aria-describedby="title1">Learn more <span aria-hidden="true">+</span></a>
 </div>
-<dialog id="tray1" aria-labelledby="heading1">
-<div class="bar"><small>Truth Report　 /　 01</small><button class="close" aria-label="Close details" autofocus>×</button></div>
+<div class="fallback" id="tray1" aria-labelledby="heading1">
+<div class="bar"><small>Truth Report　 /　 01</small><a class="close" href="#c1" aria-label="Close details">×</a></div>
 <div class="copy"><h2 id="heading1">The year in brief</h2>
 <p>Facebook remained our largest platform by views, while YouTube was where audiences spent the most time with our work. We also gave viewers more ways to engage with Truth Report directly: we rebuilt the website and launched Truth Report Business with a live event in Stellenbosch.</p>
-<p><strong>Audience</strong>: 504,000 followers and subscribers across six platforms, including both YouTube channels, at the reporting snapshots. The main YouTube channel added 25,900 net subscribers during the reporting period. The combined figure counts subscriptions and follows, not unique people.</p>
-<p><strong>Social views</strong>: 83.8 million reported views across Facebook, the main YouTube channel, Instagram and TikTok. The total excludes X and LinkedIn impressions and does not include the separate Truth Report Clips channel’s unverified annual views.</p>
-<p><strong>Website</strong>: Google Analytics recorded 196,933 visits (sessions) and 260,778 page views from 1 January to 9 December. A visit can include several page views.</p>
-<p><strong>Discovery</strong>: Facebook recorded 48.2 million views, with 61% from people who did not follow us. It was our largest source of platform views and our clearest route to new audiences.</p>
-<p><strong>Attention</strong>: Our main YouTube channel recorded 18.9 million views and 1.42 million watch hours. Standard videos accounted for 89% of that watch time.</p>
-<p><strong>Commercial traction</strong>: YouTube Studio estimated R306,500 in main-channel platform revenue. Meta recorded 459 paid subscriptions on 9 December, up from 166 at the end of 2025. These figures capture two ways the audience generated income; neither establishes company profitability.</p>
+<p><strong>Audience</strong>: 504,000 followers and subscribers across six platforms, including both YouTube channels, at the reporting snapshots. The main YouTube channel added 25,998 net subscribers during the reporting period. The combined figure counts subscriptions and follows, not unique people.</p>
+<p><strong>Social views</strong>: 84.65 million reported views across Facebook, the main YouTube channel, Instagram and TikTok. This count excludes X and LinkedIn impressions and the separate Clips channel. It combines account views and video plays across different reporting windows.</p>
+<p><strong>Website</strong>: Google Analytics recorded 199,882 visits (sessions) and 264,511 page views from 1 January to 17 December. A visit can include several page views.</p>
+<p><strong>Discovery</strong>: Facebook recorded 49 million views through 16 December. It was our largest source of platform views and our clearest route to new audiences.</p>
+<p><strong>Attention</strong>: Our main YouTube channel recorded 19.2 million views and 1.43 million watch hours. Standard videos accounted for 89% of that watch time.</p>
+<p><strong>Commercial traction</strong>: YouTube Studio estimated R308,837 in main-channel platform revenue. Meta recorded 454 paid subscriptions on 16 December, up from 166 at the end of 2025. These figures capture two ways the audience generated income; neither establishes company profitability.</p>
 <p><strong>Reporting period</strong>: 2026 figures are year to date at the platform cut-offs shown below. December is incomplete.</p>
 <p>There were two distinct strengths this year. Facebook helped people discover us; YouTube showed that a significant audience was prepared to stay with a substantive discussion. The <a href="https://truthreport.co.za/christo-wiese-rob-hersovs-radical-plan-to-rescue-south-africas-economy-robhersovza">Wiese release</a> brought those strengths together.</p>
 </div>
-</dialog>
+</div>
 </section>
 
-<section id="c2">
-<img class="scene" loading="lazy" decoding="async" alt="" src="media/viewer.jpg">
+<section id="c2" aria-labelledby="title2">
+<a class="phone-scene" href="https://www.youtube.com/watch?v=sOZayUaPQOo&amp;t=350s" aria-label="Watch Rob Hersov interview Christo Wiese">
+<img class="scene" width="822" height="456" loading="lazy" decoding="async" alt="" data-original="media/viewer.jpg" src="media/viewer.webp">
+<img class="screen" alt="" loading="lazy" src="media/interview.jpg">
+</a>
 <div class="story">
 <small>02 / 08　 The year in numbers</small>
-<h2 class="headline">504,000</h2>
-<p>Combined follows and subscriptions across our six social platforms. Someone who follows us in two places counts in both.</p>
-<button class="more" aria-haspopup="dialog" aria-controls="tray2">Learn more <span aria-hidden="true">+</span></button>
+<h2 class="headline" id="title2">504,000</h2>
+<p>Combined followers and subscribers across our six social platforms.</p>
+<p>From 1 January to 17 December, our combined following grew by an estimated 160,000. On YouTube, our main channel grew 23.4%, compared with 22.8% for Daily Maverick and 7.8% for BizNews.</p>
+<a class="more" href="#tray2" aria-describedby="title2">Learn more <span aria-hidden="true">+</span></a>
 </div>
-<dialog id="tray2" aria-labelledby="heading2">
-<div class="bar"><small>Truth Report　 /　 02</small><button class="close" aria-label="Close details" autofocus>×</button></div>
+<div class="fallback" id="tray2" aria-labelledby="heading2">
+<div class="bar"><small>Truth Report　 /　 02</small><a class="close" href="#c2" aria-label="Close details">×</a></div>
 <div class="copy"><h2 id="heading2">Audience and platform performance</h2>
-<figure class="evidence" aria-labelledby="network-audience"><div class="fig-head"><h3 id="network-audience">The combined social audience</h3><img src="media/tr-mark-ink.png" width="36" alt="Truth Report"></div><p class="campaign-total"><strong>504,000</strong> follows and subscriptions across six platforms</p><ul class="network-series"><li><span>Facebook</span><b>242K</b><i aria-hidden="true" style="--amount:100.000%"></i></li><li><span>YouTube · main and Clips</span><b>138.1K</b><i aria-hidden="true" style="--amount:57.070%"></i></li><li><span>Instagram</span><b>60.6K</b><i aria-hidden="true" style="--amount:25.041%"></i></li><li><span>TikTok</span><b>56.6K</b><i aria-hidden="true" style="--amount:23.388%"></i></li><li><span>X</span><b>6.5K</b><i aria-hidden="true" style="--amount:2.686%"></i></li><li><span>LinkedIn</span><b>512</b><i aria-hidden="true" style="--amount:0.212%"></i></li></ul><figcaption>Source: Reported platform snapshots. Figures are rounded independently. A person can follow multiple accounts.</figcaption></figure>
+<figure class="evidence" aria-labelledby="network-audience"><div class="fig-head"><h3 id="network-audience">The combined social audience</h3><img src="media/tr-mark-ink.png" width="36" alt="Truth Report"></div><p class="campaign-total"><strong>504,000</strong> followers and subscribers across six platforms</p><ul class="network-series"><li><span>Facebook</span><b>241.9K</b><i aria-hidden="true" style="--amount:100.000%"></i></li><li><span>YouTube · main and Clips</span><b>138.1K</b><i aria-hidden="true" style="--amount:57.094%"></i></li><li><span>Instagram</span><b>60.64K</b><i aria-hidden="true" style="--amount:25.068%"></i></li><li><span>TikTok</span><b>56.63K</b><i aria-hidden="true" style="--amount:23.411%"></i></li><li><span>X</span><b>6,553</b><i aria-hidden="true" style="--amount:2.709%"></i></li><li><span>LinkedIn</span><b>512</b><i aria-hidden="true" style="--amount:0.212%"></i></li></ul><figcaption>Meta, Metricool and vidIQ, checked 17 December. Figures are rounded. People who follow multiple accounts count once per account.</figcaption></figure>
+<h3>Where the growth came from</h3>
+<p>Facebook led with 96,945 net new followers. Instagram added 17,359, TikTok about 17,360, X 1,074 and LinkedIn 265. Our main YouTube channel gained 25,998 net subscribers and Clips added about 1,100.</p>
+<p>Meta’s Facebook figures and Metricool’s other social figures run from 1 January through 16 December. TikTok can lag by two days. YouTube Studio runs through 17 December, with the day still in progress. Clips tracking began on 18 February with four subscribers. Rounded counts and different reporting windows make the combined gain approximate.</p>
+<figure class="evidence"><div class="fig-head"><h3>YouTube subscriber growth</h3><img src="media/tr-mark-ink.png" width="36" alt="Truth Report"></div>
+<p class="fig-deck">Change from 31 December 2025 to 17 December 2026</p>
+<ul class="network-series">
+<li><span>Truth Report</span><b>+23.4%</b><i aria-hidden="true" style="--amount:100%"></i></li>
+<li><span>Daily Maverick</span><b>+22.8%</b><i aria-hidden="true" style="--amount:97.4%"></i></li>
+<li><span>BizNews</span><b>+7.8%</b><i aria-hidden="true" style="--amount:33.3%"></i></li>
+</ul>
+<figcaption>Public main-channel counts from vidIQ. Truth Report grew from 111,000 to 137,000, Daily Maverick from 66,600 to 81,800 and BizNews from 281,000 to 303,000. Percentages use rounded public counts.</figcaption></figure>
 <p>
-<strong>Facebook</strong>: 242,000 followers. From 1 January to 10 December, Meta recorded 48.2 million views, including 21.3 million three-second views and 5.44 million one-minute views. Reels accounted for 82% of views. Facebook remains our clearest route to people who do not already follow us.</p>
+<strong>Facebook</strong>: 241,898 followers and 49 million views through 16 December. Meta counted 21,732,900 three-second views and 5,505,151 one-minute views. Reels accounted for 82.4% of views. People who did not follow us accounted for 61.5%. Facebook remains our clearest route to people who do not already follow us.</p>
 <p>
-<strong>YouTube (main channel)</strong>: 137,000 subscribers. From 1 January to 9 December, Studio recorded 18.9 million views, 1.42 million hours watched, 25,900 net new subscribers. Standard videos accounted for 13.3 million views and 1.27 million watch hours. Shorts accounted for 4.94 million views and 45,300 watch hours.</p>
+<strong>YouTube (main channel)</strong>: 137,000 subscribers. From 1 January to 17 December, Studio recorded 19.2 million views, 1.43 million hours watched, 25,998 net new subscribers. Standard videos accounted for 13.44 million views and 1.28 million watch hours. Shorts accounted for 5.03 million views and 46,079 watch hours.</p>
 <p>
-<strong>Instagram</strong>: 60,600 followers and 8.84 million account views from 11 December 2025 to 10 December 2026 (Metricool). Metricool recorded 235,000 accounts engaged over that period. Instagram worked particularly well when a clip explained a single consequence quickly enough to stand on its own.</p>
+<strong>Instagram</strong>: 60,640 followers and 8.55 million account views from 1 January to 16 December 2026 (Metricool). Metricool recorded 236,769 accounts engaged over that period. Instagram worked particularly well when a clip explained a single consequence quickly enough to stand on its own.</p>
 <p>
-<strong>TikTok</strong>: 56,600 followers. Over the trailing 365 days, TikTok Studio recorded 7.8 million video views, 25,100 comments and 26,600 shares. The For You feed accounted for 90% of measured traffic. To see whether that discovery leads to a more engaged audience, we should look at shares and profile visits alongside comments.</p>
+<strong>TikTok</strong>: 56,630 followers. Over the trailing 365 days, TikTok Studio recorded 7.9 million video views, 25,500 comments and 26,700 shares. The For You feed accounted for 91.7% of measured traffic. To see whether that discovery leads to a more engaged audience, we should look at shares and profile visits alongside comments.</p>
 <p>
-<strong>X</strong>: 6,500 followers. From 1 January to 11 December, X recorded 780,000 impressions and 32,400 engagements. It is a smaller platform for us, but useful for following developments as they happen, finding sources and hearing where people disagree with our coverage. The underlying engagement and impression counts give 4.2 engagements per 100 impressions, an indication of response on X, not an estimate of distinct people who engaged.</p>
+<strong>X</strong>: 6,553 followers. Over the year ending 17 December, X recorded 850,400 impressions and 34,500 engagements. It is a smaller platform for us, but useful for following developments as they happen, finding sources and hearing where people disagree with our coverage. The underlying engagement and impression counts give 4.1 engagements per 100 impressions, an indication of response on X, not an estimate of distinct people who engaged.</p>
 <p>
-<strong>LinkedIn</strong>: 512 followers and 24,700 account impressions from 11 December 2025 to 10 December 2026 (Metricool). A Magnus Heystek clip on offshore investing recorded 435 impressions and 27 clicks in the post table. That is modest reach, but it illustrates the relevance of practical money and business stories on a professional platform. The reported clicks are not necessarily visits to our website.</p>
+<strong>LinkedIn</strong>: 512 followers and 24,320 account impressions from 1 January to 16 December 2026 (Metricool). A Magnus Heystek clip on offshore investing recorded 435 impressions and 27 clicks in the post table. That is modest reach, but it illustrates the relevance of practical money and business stories on a professional platform. The reported clicks are not necessarily visits to our website.</p>
 <p>
-<strong>Website</strong>: 197,000 visits, 261,000 page views and 129,000 active users from 1 January to 9 December (GA4). These figures cover the property over the reporting period and cannot be attributed to the rebuild.</p>
+<strong>Website</strong>: 200,000 visits, 265,000 page views and 130,596 active users from 1 January to 17 December (GA4). These figures cover the property over the reporting period and cannot be attributed to the rebuild.</p>
 </div>
-</dialog>
+</div>
 </section>
-<section id="c3">
-<img class="scene" loading="lazy" decoding="async" alt="" src="media/edit.jpg">
+<section id="c3" aria-labelledby="title3">
+<img class="scene" width="822" height="456" loading="lazy" decoding="async" alt="" data-original="media/edit.jpg" src="media/edit.webp">
 <div class="story">
 <small>03 / 08　 Content across platforms</small>
-<h2 class="headline">84 million</h2>
-<p>Reported views across Facebook, our main YouTube channel, Instagram and TikTok over their reporting periods. The total covers the accounts’ output across formats.</p>
-<button class="more" aria-haspopup="dialog" aria-controls="tray3">Learn more <span aria-hidden="true">+</span></button>
+<h2 class="headline" id="title3">85 million</h2>
+<p>Facebook, our main YouTube channel, Instagram and TikTok recorded a combined 84.65 million views across formats.</p>
+<a class="more" href="#tray3" aria-describedby="title3">Learn more <span aria-hidden="true">+</span></a>
 </div>
-<dialog id="tray3" aria-labelledby="heading3">
-<div class="bar"><small>Truth Report　 /　 03</small><button class="close" aria-label="Close details" autofocus>×</button></div>
+<div class="fallback" id="tray3" aria-labelledby="heading3">
+<div class="bar"><small>Truth Report　 /　 03</small><a class="close" href="#c3" aria-label="Close details">×</a></div>
 <div class="copy"><h2 id="heading3">Content performance: trends, releases and contributors</h2>
-<figure class="evidence" aria-labelledby="network-views"><div class="fig-head"><h3 id="network-views">Views across the network</h3><img src="media/tr-mark-ink.png" width="36" alt="Truth Report"></div><p class="campaign-total"><strong>84M</strong> reported social views (rounded from 83.8M)</p><ul class="network-series"><li><span>Facebook</span><b>48.2M</b><i aria-hidden="true" style="--amount:100.000%"></i></li><li><span>YouTube · main</span><b>18.9M</b><i aria-hidden="true" style="--amount:39.212%"></i></li><li><span>Instagram</span><b>8.84M</b><i aria-hidden="true" style="--amount:18.340%"></i></li><li><span>TikTok</span><b>7.8M</b><i aria-hidden="true" style="--amount:16.183%"></i></li></ul><figcaption>Sources: Meta, YouTube Studio, Metricool and TikTok Studio. Reporting windows and view definitions vary. Facebook and Instagram include account-wide views across formats. X and LinkedIn report impressions. Annual views for Truth Report Clips are unverified.</figcaption></figure>
+<figure class="evidence" aria-labelledby="network-views"><div class="fig-head"><h3 id="network-views">Views across the network</h3><img src="media/tr-mark-ink.png" width="36" alt="Truth Report"></div><p class="campaign-total"><strong>85M</strong> reported social views (rounded from about 84.65M)</p><ul class="network-series"><li><span>Facebook</span><b>49M</b><i aria-hidden="true" style="--amount:100.000%"></i></li><li><span>YouTube · main</span><b>19.2M</b><i aria-hidden="true" style="--amount:39.196%"></i></li><li><span>Instagram</span><b>8.55M</b><i aria-hidden="true" style="--amount:17.450%"></i></li><li><span>TikTok</span><b>7.9M</b><i aria-hidden="true" style="--amount:16.123%"></i></li></ul><figcaption>YouTube Studio covers 1 January to 17 December. Meta covers Facebook and Metricool covers Instagram through 16 December. TikTok Studio covers the latest 365 days. Reporting windows and view definitions vary. Facebook and Instagram include account-wide views across formats. X and LinkedIn report impressions. Annual views for Truth Report Clips are unverified.</figcaption></figure>
 <p>
 <strong>YouTube’s strongest months</strong>: November led on views at 2.70 million, followed by October at 1.92 million and May at 1.83 million. November also led on watch time at 178,600 hours, followed by February at 164,100 and May at 158,900. The November peak coincided with the Wiese interview and coverage of the municipal coalitions. YouTube changed its shared-TV counting that month, which limits a like-for-like comparison of how often videos were started.</p>
 <p>October ranked second by views but eighth by watch time among complete months. Using the underlying monthly figures, February recorded 307,000 fewer views than October, yet audiences spent 57,900 more hours with our work in February. We read both measures together because reach alone would give a different account of the year.</p>
 
 <p>
-<strong>Rob Hersov and Christo Wiese</strong>: The <a href="https://truthreport.co.za/christo-wiese-rob-hersovs-radical-plan-to-rescue-south-africas-economy-robhersovza">102-minute interview</a> drew 225,000 YouTube views and 45,600 hours watched, the most watch time of any item in the period. By 9 December, the full interview, trailer and cutdowns had recorded 837,000 platform video views combined, excluding X post views. Wiese brought a perspective viewers recognised, and the cutdowns gave people a way into the discussion through the issues that interested them.</p>
+<strong>Rob Hersov and Christo Wiese</strong>: The <a href="https://truthreport.co.za/christo-wiese-rob-hersovs-radical-plan-to-rescue-south-africas-economy-robhersovza">102-minute interview</a> drew 233,941 YouTube views and 47,472 hours watched, the most watch time of any item in the period. By 9 December, the full interview, trailer and cutdowns had recorded 837,000 platform video views combined, excluding X post views. Wiese brought a perspective viewers recognised, and the cutdowns gave people a way into the discussion through the issues that interested them.</p>
 <p>Facebook, Instagram and TikTok together accounted for more than half of the verified campaign views. YouTube carried the full conversation, while the other platforms helped us reach people beyond the room and beyond our main channel.</p>
 
 <p>
-<strong>Gareth Cliff</strong>: A May Facebook cutdown on <a href="https://truthreport.co.za/crimes-against-humanity-the-court-case-that-could-shake-the-anc-to-its-core">the legal challenge facing the ANC</a> recorded 1.27 million views in Meta’s top-content report. Two November YouTube releases, <a href="https://truthreport.co.za/could-johannesburgs-new-coalition-make-things-even-worse">on the Joburg coalition</a> and the ANC’s position after the election, drew 278,000 views and 665 attributed net subscribers combined. One reason this coverage may have travelled is that Gareth made clear what the political decisions could mean for voters.</p>
+<strong>Gareth Cliff</strong>: A May Facebook cutdown on <a href="https://truthreport.co.za/crimes-against-humanity-the-court-case-that-could-shake-the-anc-to-its-core">the legal challenge facing the ANC</a> recorded 1.29 million views in Meta’s top-content report. Two November YouTube releases, <a href="https://truthreport.co.za/could-johannesburgs-new-coalition-make-things-even-worse">on the Joburg coalition</a> and the ANC’s position after the election, drew 277,332 views and 665 attributed net subscribers combined. One reason this coverage may have travelled is that Gareth made clear what the political decisions could mean for voters.</p>
 <p>
-<strong>Prince Mashele and Rob Hersov</strong>: The state-capture panel with Rob, Prince and David placed second on YouTube by watch time, with 38,800 hours. Prince featured in three of the top four releases by watch time. Rob featured in all three of the leading releases by watch time and in four of the six releases that added the most subscribers. This tells us which contributors featured in our strongest releases; it does not rank everyone’s output for the year.</p>
+<strong>Prince Mashele and Rob Hersov</strong>: The state-capture panel with Rob, Prince and David placed second on YouTube by watch time, with 38,854 hours. Prince featured in three of the top four releases by watch time. Rob featured in all three of the leading releases by watch time and in four of the six releases that added the most subscribers. This tells us which contributors featured in our strongest releases; it does not rank everyone’s output for the year.</p>
 <p>
-<strong>Other releases of note</strong>: The Joshlin Smith case update led on YouTube subscriber attribution, adding 723 net subscribers from 179,300 views. <span id="vigil">The Washington vigil Short led on views at 240,300 and added two.</span> Rob’s Hunter Biden interview drew 187,500 views and added nine. Donald Brown’s interview with Geordin Hill-Lewis drew 137,000 views and an impressions click-through rate of 12.8%. Dawie Roodt’s coverage drew repeat audience interest and <a href="https://dailyinvestor.com/finance/168315/economist-dawie-roodt-warns-that-south-africas-economy-is-in-serious-trouble/">outside pickup</a>. These examples give us different reasons to back a release, depending on whether we want to reach new viewers, hold their attention or give them a reason to subscribe.</p>
-<p>Relative to their view counts, the Joshlin Smith update added 4.1 net subscribers per 1,000 views, the Hunter Biden interview 0.05. These releases differed in topic, format and time on the channel. The comparison tells us which prompted more subscriptions for the views they drew; it does not rank their editorial value.</p>
+<strong>Other releases of note</strong>: The Joshlin Smith case update led on YouTube subscriber attribution, adding 723 net subscribers from 179,601 views. <span id="vigil">The Washington vigil Short led on views at 240,331 and added two.</span> Rob’s Hunter Biden interview drew 187,541 views and added nine. Donald Brown’s interview with Geordin Hill-Lewis drew 137,059 views and an impressions click-through rate of 12.8%. Dawie Roodt’s coverage drew repeat audience interest and <a href="https://dailyinvestor.com/finance/168315/economist-dawie-roodt-warns-that-south-africas-economy-is-in-serious-trouble/">outside pickup</a>. These examples give us different reasons to back a release, depending on whether we want to reach new viewers, hold their attention or give them a reason to subscribe.</p>
+<p>Relative to their view counts, the Joshlin Smith update added 4.0 net subscribers per 1,000 views, the Hunter Biden interview 0.05. These releases differed in topic, format and time on the channel. The comparison tells us which prompted more subscriptions for the views they drew; it does not rank their editorial value.</p>
 <p>
 <strong>What travelled on Instagram and TikTok</strong>: The May cutdowns from the Bronwyn Rodrigues property interview drew 230,000 organic Instagram views and 177,000 TikTok views in Metricool. Both versions made a broad policy debate concrete through the experience of one operator. On TikTok, a September cut on the <a href="https://www.linkedin.com/posts/truthreportnewsofficial_the-r4500-pension-pledge-nobody-has-costed-activity-7502728603667857408-2IvT">cost of an EFF pension pledge</a> drew 358,000 views. An October Mandisa Mashego clip drew 202,000 views and 2,400 shares, against 460 shares for the pension clip. Views show which story was encountered more often; shares tell us something different about what people chose to pass on.</p>
 </div>
-</dialog>
+</div>
 </section>
-<section id="c4">
-<img class="scene" loading="lazy" decoding="async" alt="" src="media/ballot.jpg">
+<section id="c4" aria-labelledby="title4">
+<img class="scene" width="822" height="456" loading="lazy" decoding="async" alt="" data-original="media/ballot.jpg" src="media/ballot.webp">
 <div class="story">
 <small>04 / 08　 Campaigns &amp; impact · VOTE26</small>
-<h2 class="headline">Who governs?</h2>
+<h2 class="headline" id="title4">Who governs?</h2>
 <p>Winning the most votes was only the start. Our election coverage followed the coalition talks and what the results meant for local services.</p>
-<button class="more" aria-haspopup="dialog" aria-controls="tray4">Learn more <span aria-hidden="true">+</span></button>
+<a class="more" href="#tray4" aria-describedby="title4">Learn more <span aria-hidden="true">+</span></a>
 </div>
-<dialog id="tray4" aria-labelledby="heading4">
-<div class="bar"><small>Truth Report　 /　 04</small><button class="close" aria-label="Close details" autofocus>×</button></div>
+<div class="fallback" id="tray4" aria-labelledby="heading4">
+<div class="bar"><small>Truth Report　 /　 04</small><a class="close" href="#c4" aria-label="Close details">×</a></div>
 <div class="copy"><h2 id="heading4">Campaigns and editorial impact</h2>
 <h3>VOTE26: The local government elections</h3>
 <p>We followed the <a href="https://www.gov.za/news/media-statements/electoral-commission-launches-2026-local-government-elections-campaign-27-may">4 November local government elections</a> from the campaign trail through the results and into coalition negotiations. Our <a href="https://truthreport.co.za/tag/local-government-elections">election archive</a> contains 37 distinct website stories tagged between 16 October and 4 December. That is a count of tagged stories, not of social posts, debates or the full campaign output.</p>
@@ -152,7 +173,7 @@
 <p>
 <strong>Why the guests mattered:</strong> The Cape Town debate put DA alderman JP Smith’s defence of the city’s record alongside criticism from ANC and other party representatives, including the National Coloured Congress’s Fadiel Adams. The Goal50 debate in Heideveld brought Xanthea Limberg (DA), Jerimia Thuynsma (ANC), Brett Herron (GOOD) and Emre Uygun (FF Plus) together to test the city’s record on policing, housing and services from the perspective of <a href="https://truthreport.co.za/is-cape-town-still-divided-by-apartheids-legacy">Cape Flats residents</a>. We also covered <a href="https://truthreport.co.za/durbans-future-is-on-the-line-in-this-explosive-political-debate">Durban’s contest</a> and pressed MK’s Booysen on housing and land. After the vote, Donald Brown interviewed DA leader Geordin Hill-Lewis while coalition talks were still open. <a href="https://newsday.co.za/south-africa/40214/da-leader-geordin-hill-lewis-gives-an-update-on-coalition-negotiations-including-a-rumoured-deal-between-the-anc-actionsa-and-eff/">Newsday cited the interview</a> in its reporting on the negotiations. <a href="https://truthreport.co.za/how-norsira-data-helps-truth-report-get-closer-to-the-truth">Norsira</a>, our political data partner, helped us show the difference between polling, council seats and possible governing majorities.</p>
 <p>
-<strong>What audiences watched:</strong> Three post-election releases accounted for 414,000 YouTube views within the year-to-date reporting window: Gareth Cliff on Johannesburg’s coalition (140,000) and <a href="https://truthreport.co.za/south-africas-election-leaves-the-anc-facing-a-power-crisis">the ANC’s post-election position</a> (138,000), and Donald Brown’s Hill-Lewis interview (137,000). The Hill-Lewis interview had a 12.8% YouTube impressions click-through rate, against 7.0% for the main channel over the reporting period. The earlier Vredenheim debate showed 58,600 public lifetime views on 11 December. The separate Goal50 debate, published on 3 November, had 9,040 public lifetime views on the same date.</p>
+<strong>What audiences watched:</strong> Three post-election releases accounted for 414,391 YouTube views within the year-to-date reporting window: Gareth Cliff on Johannesburg’s coalition (139,880) and <a href="https://truthreport.co.za/south-africas-election-leaves-the-anc-facing-a-power-crisis">the ANC’s post-election position</a> (137,452), and Donald Brown’s Hill-Lewis interview (137,059). The Hill-Lewis interview had a 12.8% YouTube impressions click-through rate, against 7.0% for the main channel over the reporting period. The earlier Vredenheim debate showed 58,600 public lifetime views on 11 December. The separate Goal50 debate, published on 3 November, had 9,040 public lifetime views on the same date.</p>
 <p>
 <strong>Short-form distribution:</strong> An Instagram Reel on the Mashaba story recorded 36,700 views from 25,900 viewers and drew 170 comments when checked on 11 December. This is a single release, not a measure of campaign-wide reach.</p>
 <p>
@@ -161,22 +182,22 @@
 <h3 id="project-title">The White Cross Project</h3>
 <strong>R240,204</strong>
 <p>Truth Report contributed the funds we raised to Lex Libertas NPC for the White Cross Project. We also announced a partnership with Cape Golf Day 2026 to support the campaign.</p>
-<p>Our coverage of the 3,000 crosses in Washington, DC, gave Truth Report a prominent voice in South Africa’s national conversation about farm murders. Our <a href="#vigil">Short from the vigil</a> drew 240,300 views, more than any other video on our main YouTube channel this year.</p>
+<p>Our coverage of the 3,000 crosses in Washington, DC, gave Truth Report a prominent voice in South Africa’s national conversation about farm murders. Our <a href="#vigil">Short from the vigil</a> drew 240,331 views, more than any other video on our main YouTube channel this year.</p>
 </aside>
 
 </div>
-</dialog>
+</div>
 </section>
-<section id="c5">
-<img class="scene" loading="lazy" decoding="async" alt="" src="media/feedback.jpg">
+<section id="c5" aria-labelledby="title5">
+<img class="scene" width="822" height="456" loading="lazy" decoding="async" alt="" data-original="media/feedback.jpg" src="media/feedback.webp">
 <div class="story">
 <small>05 / 08　 Audience feedback</small>
-<h2 class="headline">Show the maths.</h2>
+<h2 class="headline" id="title5">Show the maths.</h2>
 <p>Viewers challenged our estimates, questioned coalition deals and asked what the outcome would mean for their water, roads and refuse collection.</p>
-<button class="more" aria-haspopup="dialog" aria-controls="tray5">Learn more <span aria-hidden="true">+</span></button>
+<a class="more" href="#tray5" aria-describedby="title5">Learn more <span aria-hidden="true">+</span></a>
 </div>
-<dialog id="tray5" aria-labelledby="heading5">
-<div class="bar"><small>Truth Report　 /　 05</small><button class="close" aria-label="Close details" autofocus>×</button></div>
+<div class="fallback" id="tray5" aria-labelledby="heading5">
+<div class="bar"><small>Truth Report　 /　 05</small><a class="close" href="#c5" aria-label="Close details">×</a></div>
 <div class="copy"><h2 id="heading5">Our editorial position and audience feedback</h2>
 <p>We are a South African, video-first current affairs publication. Our strength is <a href="https://truthreport.co.za/contributors">direct, contributor-led analysis</a>, access to people with relevant experience, and reporting that explains why a story matters. The Wiese interview and Dawie’s economic commentary were <a href="https://newsday.co.za/south-africa/38479/billionaire-christo-wiese-says-south-africa-must-forget-the-bad-parts-of-the-past-and-focus-on-the-good-parts/">picked up by other outlets</a>. The distinction between a guest’s opinion and what we can establish through reporting matters to our credibility, as does giving serious opposing arguments a fair hearing.</p>
 <p>
@@ -188,57 +209,57 @@
 <strong>Where viewers pushed back</strong>: In November, across YouTube, Facebook, Instagram, TikTok and X, viewers repeatedly asked <a href="https://x.com/TruthReportNews/status/2124458992244085022">why coming first did not confer control of a council</a>. They wanted to see the same standard applied to every party’s coalition deals and asked what the outcome would mean for water, refuse and road repairs. On the Western Cape fiscal gap, they questioned how the estimate was calculated. There is a clear editorial response: show the numbers, explain what they mean and give residents something concrete against which to judge delivery.</p>
 <p>This is a qualitative review of selected public comments, including 13 posts and threads in November. It does not represent annual audience sentiment. LinkedIn comments were not assessed.</p>
 </div>
-</dialog>
-</section>
-<section id="c6">
-<img class="scene" loading="lazy" decoding="async" alt="" src="media/stage.jpg">
-<div class="story">
-<small>06 / 08　 October · Stellenbosch</small>
-<h2 class="headline">A live audience.</h2>
-<p>The first Truth Report Business event took our journalism from the studio to a ticketed audience, creating a full-length interview for online distribution.</p>
-<button class="more" aria-haspopup="dialog" aria-controls="tray6">Learn more <span aria-hidden="true">+</span></button>
 </div>
-<dialog id="tray6" aria-labelledby="heading6">
-<div class="bar"><small>Truth Report　 /　 06</small><button class="close" aria-label="Close details" autofocus>×</button></div>
+</section>
+<section id="c6" aria-labelledby="title6">
+<img class="scene" width="1336" height="891" loading="lazy" decoding="async" alt="Protea Hotel Stellenbosch and Conference Centre" data-original="media/stellenbosch.jpg" src="media/stellenbosch.webp">
+<div class="story">
+<small>06 / 08　 October · Protea Hotel Stellenbosch</small>
+<h2 class="headline" id="title6">A live audience.</h2>
+<p>Rob Hersov interviewed Christo Wiese in front of a ticketed audience at the Protea Hotel Stellenbosch and Conference Centre.</p>
+<a class="more" href="#tray6" aria-describedby="title6">Learn more <span aria-hidden="true">+</span></a>
+</div>
+<div class="fallback" id="tray6" aria-labelledby="heading6">
+<div class="bar"><small>Truth Report　 /　 06</small><a class="close" href="#c6" aria-label="Close details">×</a></div>
 <div class="copy"><h2 id="heading6">Products, distribution and operational development</h2>
 <p>
 <strong>Website</strong>: We completed the WordPress migration by the August reporting close and subsequently built a new React front end. The <a href="https://truthreport.co.za/">rebuilt site</a> was live by our November investor update. We organised our coverage into three editorial sections: Politics, Money and Sport. The site gives each section a home alongside contributor pages and predictions. GA4 recorded 5,850 page views on the main Truth Report contributor page and 4,230 on the polls page by 9 December. There is evidence that some visitors explored the site beyond an article; those page views do not establish how many people voted, subscribed or bought a ticket.</p>
 <p>
-<a href="https://www.youtube.com/@TruthReportClips">Truth Report Clips</a>: Our dedicated channel for cutdowns passed 1,000 subscribers and we switched on monetisation in 2026. Its public channel showed 1,110 subscribers and 98 videos on 11 December. Two of its most-viewed uploads illustrate the case for a separate channel: a cut on Afrikaner self-determination reached 75,000 views, while Tim Cocker’s interview cut on his experience of South Africa reached 71,000. These are public lifetime figures for those uploads; Clips earnings are not included in the main-channel figures.</p>
+<a href="https://www.youtube.com/@TruthReportClips">Truth Report Clips</a>: Our dedicated channel for cutdowns passed 1,000 subscribers and we switched on monetisation in 2026. Its public channel showed 1,110 subscribers and 98 videos on 17 December. Two of its most-viewed uploads illustrate the case for a separate channel: a cut on Afrikaner self-determination reached 75,000 views, while Tim Cocker’s interview cut on his experience of South Africa reached 71,000. These are public lifetime figures for those uploads; Clips earnings are not included in the main-channel figures.</p>
 <p>
 <strong>New and expanded formats</strong>: The weekly <a href="https://truthreport.co.za/tr-sport-south-africas-biggest-rugby-rivalry-between-springboks-all-blacks-reaches-a-new-level">Sports Report with Ryan Grant</a> premiered in September. We published the 11th episode on 11 December. <a href="https://truthreport.co.za/truth/the-truth-about-south-africas-future-and-why-it-starts-with-us">The Brohood</a> broadened our culture coverage. In October, we published an original field documentary on how residents and businesses in Mafube have responded to municipal service failures. A weekly show gives viewers a reason to return, while a documentary gives us room to report in more depth. Cutdowns can introduce both to viewers who would not otherwise find them.</p>
 <p>
-<strong>Livestreams</strong>: <a href="https://content.truthreport.co.za/truth-report-live/">Live programming predates 2026</a>. This year it continued in the studio and on location, including the Washington vigil. Studio attributed 642,000 views and 107,900 hours watched to livestream content, including replays. That is 3.4% of YouTube views and 7.6% of watch time. These are viewing totals, not peak live audiences.</p>
+<strong>Livestreams</strong>: <a href="https://content.truthreport.co.za/truth-report-live/">Live programming predates 2026</a>. This year it continued in the studio and on location, including the Washington vigil. Studio attributed 642,322 views and 107,861 hours watched to livestream content, including replays. That is 3.3% of YouTube views and 7.5% of watch time. These are viewing totals, not peak live audiences.</p>
 <p>
-<strong>Truth Report Business</strong>: The first edition took place on 28 October at <a href="https://www.quicket.co.za/events/403102-truth-">Protea Hotel Stellenbosch with Stellenbosch Tatler</a>, with Rob Hersov in conversation with Christo Wiese. We published the full interview on 11 November. The event had both ticket and sponsorship income and gave us an interview we could take to a much wider audience. The online views measure the subsequent distribution. They do not tell us how many tickets were paid for or establish the result of the event itself.</p>
+<strong>Truth Report Business</strong>: The first edition took place on 28 October at <a href="https://www.quicket.co.za/events/403102-truth-">Protea Hotel Stellenbosch with Stellenbosch Tatler</a>, with Rob Hersov in conversation with Christo Wiese. We published the full interview on 11 November. The <a href="https://www.marriott.com/en-us/hotels/cptst-protea-hotel-stellenbosch/photos/">venue photograph</a> comes from Marriott’s hotel gallery. The event had both ticket and sponsorship income and gave us an interview we could take to a much wider audience. The online views measure the subsequent distribution. They do not tell us how many tickets were paid for or establish the result of the event itself.</p>
 <p>
 <strong>Other operating firsts</strong>: By the August reporting close, we recorded our first paid rental of the Mouille Point studio. Our first <a href="https://aiprofit.co.za/truth-report/">custom interactive partner landing page</a>, built with AiProfit, recorded 200+ sign-ups by the November investor update. Both are useful early signals. The studio rental does not establish repeat demand, and the sign-ups do not tell us how many people paid or what revenue the page generated.</p>
 <p><strong>Output and efficiency</strong>: Cutdowns and trailers extended the distribution of a single production, as the Wiese campaign illustrates. That does not establish its margin. Median views by format, retention and cost per release would give a better test of consistency and efficiency than the biggest releases alone.</p>
 </div>
-</dialog>
+</div>
 </section>
-<section id="c7">
-<img class="scene" loading="lazy" decoding="async" alt="" src="media/tickets.jpg">
+<section id="c7" aria-labelledby="title7">
+<img class="scene" width="822" height="456" loading="lazy" decoding="async" alt="" data-original="media/membership.jpg" src="media/membership.webp">
 <div class="story">
 <small>07 / 08　 Commercial traction</small>
-<h2 class="headline">How the work earns</h2>
+<h2 class="headline" id="title7">How the work earns</h2>
 <p>Platform earnings, paid memberships and ticketed events gave the reporting several sources of income.</p>
-<button class="more" aria-haspopup="dialog" aria-controls="tray7">Learn more <span aria-hidden="true">+</span></button>
+<a class="more" href="#tray7" aria-describedby="title7">Learn more <span aria-hidden="true">+</span></a>
 </div>
-<dialog id="tray7" aria-labelledby="heading7">
-<div class="bar"><small>Truth Report　 /　 07</small><button class="close" aria-label="Close details" autofocus>×</button></div>
+<div class="fallback" id="tray7" aria-labelledby="heading7">
+<div class="bar"><small>Truth Report　 /　 07</small><a class="close" href="#c7" aria-label="Close details">×</a></div>
 <div class="copy"><h2 id="heading7">Monetisation and commercial traction</h2>
-<p><strong>Platform monetisation</strong>: Using the underlying channel view total, the main YouTube channel’s estimated R306,500 equates to R16.23 per 1,000 channel views for 1 January to 9 December. This is a calculation from the reported channel totals, not advertising-only yield or a company-wide rate. We also turned on monetisation for Truth Report Clips after it passed 1,000 subscribers. Its earnings are separate.</p>
+<p><strong>Platform monetisation</strong>: Using the underlying channel view total, the main YouTube channel’s estimated R308,837 equates to R16.08 per 1,000 channel views for 1 January to 17 December. This is a calculation from the reported channel totals, not advertising-only yield or a company-wide rate. We also turned on monetisation for Truth Report Clips after it passed 1,000 subscribers. Its earnings are separate.</p>
 <p>
-<strong>Facebook Subscriptions</strong>: Paid subscriptions rose from 166 at the end of 2025 to 238 in March, 356 in June, 391 in September and 459 on 9 December, an increase of 177%. We gave members access to selected releases one hour before general publication. The growth shows that more people were willing to pay for early access; the count does not show how many members renewed.</p>
-<p><strong>Paid membership earnings</strong>: Meta estimated US$2,506 in Facebook subscription earnings through 9 December, excluding gifted subscriptions. That is a cumulative platform estimate, not cash collected or monthly recurring revenue. The increase to 459 paid subscriptions is evidence of willingness to pay. The potential to reach members by email remains unrealised, and no email growth or revenue is attributed to it.</p>
-<p><strong>Events and partnerships</strong>: The Stellenbosch event with Stellenbosch Tatler demonstrated that a single production could earn ticket and sponsorship income and reach a substantially larger audience after publication. The 837,000 digital views demonstrate distribution, not sponsor exposure or event profitability. Our AiProfit landing page recorded 200+ sign-ups; that supports an initial audience response, without establishing paid conversions or partnership revenue.</p>
+<strong>Facebook Subscriptions</strong>: Paid subscriptions rose from 166 at the end of 2025 to 238 in March, 356 in June, 391 in September and 454 on 16 December, an increase of 173%. We gave members access to selected releases one hour before general publication. The growth shows that more people were willing to pay for early access; the count does not show how many members renewed.</p>
+<p><strong>Paid membership earnings</strong>: Meta estimated US$2,567.08 in Facebook subscription earnings through 16 December, excluding gifted subscriptions. That is a cumulative platform estimate, not cash collected or monthly recurring revenue. The increase to 454 paid subscriptions is evidence of willingness to pay. The potential to reach members by email remains unrealised, and no email growth or revenue is attributed to it.</p>
+<p><strong>Events and partnerships</strong>: The Stellenbosch event with Stellenbosch Tatler demonstrated that a single production could earn ticket and sponsorship income and reach a substantially larger audience after publication. The 837,000 digital views recorded by 9 December demonstrate distribution, not sponsor exposure or event profitability. Our AiProfit landing page recorded 200+ sign-ups; that supports an initial audience response, without establishing paid conversions or partnership revenue.</p>
 <p><strong>Company financials</strong>: The platform estimates above do not reconcile to company accounts. Annual revenue and its year-on-year growth, operating expenditure, EBITDA, operating profit and margin, cash reserves, monthly recurring revenue and revenue by source should be read from approved financial statements or management accounts. Without reconciled revenue and attributable production costs, we cannot report a reliable company-wide revenue or cost per 1,000 views. We have also not treated sign-ups or sponsorship interest as booked revenue.</p>
 </div>
-</dialog>
+</div>
 </section>
 <section id="c8">
-<img class="scene" loading="lazy" decoding="async" alt="" src="media/cape.jpg">
+<img class="scene" width="822" height="456" loading="lazy" decoding="async" alt="" data-original="media/cape.jpg" src="media/cape.webp">
 <div class="closing">
 <small>08 / 08　 Truth Report · 2026</small>
 <h2 class="headline">The bottom line.</h2>
@@ -250,6 +271,5 @@
 </article>
 </main>
 <footer>Truth Report · 2026</footer>
-<script src="chapters.js">
-</script>
+
 </html>

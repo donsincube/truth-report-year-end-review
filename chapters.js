@@ -2,11 +2,43 @@ const root = document.documentElement;
 const theme = document.querySelector('#theme');
 function setTheme(mode) {
   root.dataset.theme = mode;
-  theme.ariaLabel = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+  theme.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
 }
 let mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 try { mode = localStorage.getItem('report-theme') || mode; } catch {}
 setTheme(mode);
+root.classList.add('theme-ready');
+const scenes = document.querySelectorAll('.scene');
+function loadScene(image) {
+  const original = image.dataset.original;
+  image.onerror = () => {
+    image.onerror = () => {
+      image.hidden = true;
+      image.closest('section').classList.add('missing-art');
+    };
+
+    image.src = original;
+  };
+  if (image.complete && !image.naturalWidth) image.onerror();
+  if ('IntersectionObserver' in window) image.loading = 'eager';
+}
+if ('IntersectionObserver' in window) {
+  const nearby = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      nearby.unobserve(entry.target);
+      loadScene(entry.target);
+    }
+  }, {rootMargin: '400px 0px'});
+  scenes.forEach(image => nearby.observe(image));
+} else {
+  scenes.forEach(loadScene);
+}
+
+const screenImage = document.querySelector('.screen');
+screenImage.onerror = () => { screenImage.hidden = true; };
+if (screenImage.complete && !screenImage.naturalWidth) screenImage.hidden = true;
+
 theme.onclick = () => {
   setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
   try { localStorage.setItem('report-theme', root.dataset.theme); } catch {}
@@ -27,7 +59,7 @@ function select(index, animate = true) {
   current?.removeAttribute('aria-current');
   next.setAttribute('aria-current', 'location');
   current = next;
-  indicator.getAnimations().forEach(animation => animation.cancel());
+  indicator.getAnimations?.().forEach(animation => animation.cancel());
   const width = next.offsetWidth;
   const endX = next.offsetLeft;
   const endY = next.offsetTop + (next.offsetHeight - 22) / 2;
@@ -35,7 +67,7 @@ function select(index, animate = true) {
   const end = shape(endX,endY,1,1);
   indicator.style.width = width + 'px';
   indicator.style.transform = end;
-  if (!animate || reducedMotion.matches || !start.width) return;
+  if (!indicator.animate || !animate || reducedMotion.matches || !start.width) return;
 
   // Start from the visible shape, including a move interrupted mid-flight.
   const x = start.left + start.width / 2 - origin.left - width / 2;
@@ -54,31 +86,49 @@ function select(index, animate = true) {
   ], {duration:Math.min(510,310 + distance*.35)});
 
 }
+const meter = document.querySelector('.meter div');
+let rows = [];
+let frame = 0;
 function updateSection() {
-  const line = header.offsetHeight + innerHeight * .26;
-  let row = sections.findLastIndex(section => section.getBoundingClientRect().top <= line);
-  if (scrollY + innerHeight >= root.scrollHeight - 2) row = sections.length - 1;
-  row = Math.max(0,row);
-  const rowTop = sections[row].offsetTop;
-  const first = sections.findIndex(section => section.offsetTop === rowTop);
-  const index = sections[links.indexOf(current)]?.offsetTop === rowTop ? links.indexOf(current) : first;
-  if (links[index] !== current) select(index);
+  frame = 0;
+  if (document.querySelector('dialog[open]')) return;
+  const total = root.scrollHeight - innerHeight;
+  const line = scrollY + header.offsetHeight + innerHeight * .26;
+  let row = rows[0];
+  for (const candidate of rows) {
+    if (candidate.top > line) break;
+    row = candidate;
+  }
+  if (scrollY >= total - 2) row = rows[rows.length - 1];
+  if (row && !row.indices.includes(links.indexOf(current))) select(row.indices[0]);
+  meter.style.transform = 'scaleX(' + Math.min(1, Math.max(0,scrollY / (total || 1))) + ')';
+}
+function scheduleUpdate() {
+  if (!frame) frame = requestAnimationFrame(updateSection);
+}
+function measure() {
+  rows = [];
+  sections.forEach((section,index) => {
+    const top = Math.round(section.getBoundingClientRect().top + scrollY);
+    const previous = rows[rows.length-1];
+    if (previous && previous.top === top) previous.indices.push(index);
+    else rows.push({top,indices:[index]});
+  });
+  root.style.setProperty('--header-height',header.offsetHeight + 'px');
+  select(Math.max(0,links.indexOf(current)),false);
+  scheduleUpdate();
 }
 links.forEach((link,index) => link.addEventListener('click', () => select(index)));
-window.addEventListener('scroll', updateSection, {passive:true});
-new ResizeObserver(() => {
-  root.style.setProperty('--header-height', header.offsetHeight + 'px');
-  select(Math.max(0,links.indexOf(current)), false);
-}).observe(header);
-select(Math.max(0,links.findIndex(link => link.hash === location.hash)), false);
-const meter = document.querySelector('.meter div');
-function progress() {
-  const total = root.scrollHeight - innerHeight;
-  meter.style.transform = 'scaleX(' + Math.min(1, Math.max(0, scrollY / (total || 1))) + ')';
+window.addEventListener('scroll',scheduleUpdate,{passive:true});
+window.addEventListener('resize',measure);
+window.addEventListener('load',measure);
+if ('ResizeObserver' in window) {
+  const layout = new ResizeObserver(measure);
+  layout.observe(header);
+  layout.observe(document.querySelector('main'));
 }
-window.addEventListener('scroll', progress, {passive:true});
-window.addEventListener('resize', progress);
-progress();
+select(Math.max(0,links.findIndex(link => link.hash === location.hash)),false);
+measure();
 
 function openTray(dialog, target) {
   select(sections.indexOf(dialog.closest('section')));
@@ -89,50 +139,71 @@ function openTray(dialog, target) {
   dialog.showModal();
   dialog.scrollTop = target ? target.getBoundingClientRect().top - dialog.getBoundingClientRect().top - 90 : 0;
 }
-for (const section of sections) {
-  const dialog = section.querySelector('dialog');
-  if (!dialog) continue;
-  section.querySelector('.more').onclick = () => openTray(dialog);
-  dialog.querySelector('.close').onclick = () => dialog.close();
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const bounds = dialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right ||
-        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+if (typeof document.createElement('dialog').showModal === 'function') {
+  document.querySelectorAll('.fallback').forEach(content => {
+    const section = content.closest('section');
+    const trigger = section.querySelector('.more');
+    const dialog = document.createElement('dialog');
+    dialog.id = content.id;
+    dialog.setAttribute('aria-labelledby',content.getAttribute('aria-labelledby'));
+    dialog.append(...content.childNodes);
+    content.replaceWith(dialog);
+    trigger.setAttribute('aria-haspopup','dialog');
+    trigger.onclick = event => {
+      event.preventDefault();
+      openTray(dialog);
+    };
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'close';
+    close.setAttribute('aria-label','Close details');
+    close.textContent = '×';
+    dialog.querySelector('.close').replaceWith(close);
+    close.onclick = event => {
+      event.preventDefault();
+      dialog.close();
+    };
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+    dialog.addEventListener('close',() => {
+      if (location.hash && dialog.contains(document.getElementById(location.hash.slice(1)))) {
+        history.replaceState(null,'','#' + section.id);
+      }
+      scheduleUpdate();
+    });
   });
-  dialog.addEventListener('close', () => {
-    progress();
-  });
-}
-document.querySelector('a[href="#vigil"]').onclick = event => {
-  event.preventDefault();
-  event.currentTarget.closest('dialog').close();
-  const target = document.querySelector('#vigil');
-  openTray(target.closest('dialog'), target);
-};
-function deepLink() {
-  const target = document.getElementById(location.hash.slice(1));
-  const dialog = target?.closest('dialog');
-  if (dialog && !dialog.open) {
-    dialog.closest('section').scrollIntoView();
-    openTray(dialog, target);
+  function deepLink() {
+    const target = document.getElementById(location.hash.slice(1));
+    const dialog = target?.closest('dialog');
+    const previous = document.querySelector('dialog[open]');
+    if (previous && previous !== dialog) previous.close();
+    if (dialog && !dialog.open) {
+      dialog.closest('section').scrollIntoView();
+      openTray(dialog, target === dialog ? null : target);
+    }
+    const index = links.findIndex(link => link.hash === location.hash);
+    if (index >= 0) select(index);
   }
+  window.addEventListener('hashchange',deepLink);
+  deepLink();
 }
-window.addEventListener('hashchange', deepLink);
-deepLink();
 
 const narrow = matchMedia('(max-width: 700px)');
 function drawSignals() {
   const paths = document.createDocumentFragment();
-  for (let i = 0; i < 68; i++) {
-    const t = i / 67;
+  for (let i = 0; i < 48; i++) {
+    const t = i / 47;
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     let d = '';
-    for (let k = 0; k <= 240; k++) {
-      const x = k / 240;
+    for (let k = 0; k <= 80; k++) {
+      const x = k / 80;
       const y = narrow.matches ? .84 + .085*Math.sin(7*x+3*t) + .09*t :
         .62 + .16*Math.sin(7*x+2*t) + .28*Math.sin(11*x-3*t)*x - .21*x;
-      d += (k ? 'L' : 'M') + k*5 + ' ' + (y*800).toFixed(2);
+      d += (k ? 'L' : 'M') + k*15 + ' ' + (y*800).toFixed(2);
     }
     path.setAttribute('d', d);
     path.setAttribute('stroke-opacity', .15 + t*.52);
@@ -141,5 +212,5 @@ function drawSignals() {
   document.querySelectorAll('.signal').forEach(svg => svg.replaceChildren(paths.cloneNode(true)));
 }
 drawSignals();
-narrow.addEventListener('change', drawSignals);
+narrow.addEventListener?.('change', drawSignals);
 
