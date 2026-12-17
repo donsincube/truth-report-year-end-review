@@ -403,3 +403,7 @@ header .sections a {height:32px;min-height:0;border:0;background:none;color:var(
 .stats {background:var(--studio-paper)}
 .evidence {border:1px solid #c8ceca}
 article {background:transparent}
+.network-series {list-style:none;padding:0;margin:1rem 0 1.25rem}
+.network-series li {display:grid;grid-template-columns:1fr auto;gap:.2rem .6rem;align-items:baseline;margin:.75rem 0;font-size:.95rem;font-variant-numeric:tabular-nums}
+.network-series i {grid-column:1/-1;display:block;width:var(--amount);height:.42rem;border-radius:1rem;background:#647781}
+.network-series li:first-child i {background:#477619}
