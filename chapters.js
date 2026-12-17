@@ -91,6 +91,7 @@ function openTray(dialog, target) {
 }
 for (const section of sections) {
   const dialog = section.querySelector('dialog');
+  if (!dialog) continue;
   section.querySelector('.more').onclick = () => openTray(dialog);
   dialog.querySelector('.close').onclick = () => dialog.close();
   dialog.addEventListener('click', event => {
