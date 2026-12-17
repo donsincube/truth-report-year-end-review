@@ -16,8 +16,9 @@ try { document.documentElement.dataset.theme = localStorage.getItem('report-them
 header .sections {grid-template-columns:repeat(9,minmax(0,1fr));width:min(100%,58rem)}
 main .stats {border-radius:var(--card-radius);padding-bottom:2rem}
 article > #production {grid-column:1/-1;background:var(--feature)}
-.production-layout {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:stretch;gap:clamp(1.5rem,4vw,4rem);padding:clamp(1.35rem,4vw,4rem)}
-.production-intro {min-width:0;display:flex;flex-direction:column;justify-content:center}
+.production-layout {display:block;padding:clamp(1.35rem,4vw,4rem)}
+.production-intro {min-width:0;max-width:58rem;display:flex;flex-direction:column;align-items:stretch}
+.production-intro .more {align-self:flex-start;margin-top:1.5rem}
 .production-kicker {color:var(--accent)}
 #production-title {font-size:clamp(3.6rem,9vw,8rem);font-weight:900;line-height:.9;letter-spacing:-.065em;margin:1rem 0;color:var(--accent);font-variant-numeric:tabular-nums}
 #production-title span {display:block;font-size:.48em;line-height:1.15;letter-spacing:-.04em;color:var(--ink);margin-top:.24em}
@@ -28,7 +29,7 @@ article > #production {grid-column:1/-1;background:var(--feature)}
 .production-formats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
 .production-formats strong {display:block;font-size:clamp(1.4rem,3vw,2.3rem);line-height:1.15;letter-spacing:-.035em}
 .production-formats span {display:block;margin-top:.35rem}
-.production-figure {min-width:0;margin:0;padding:clamp(1rem,3vw,2rem);background:var(--studio-paper);border:1px solid var(--edges);border-radius:clamp(1rem,2vw,1.5rem)}
+.production-figure {min-width:0;margin:1.5rem 0 0;padding:clamp(1rem,3vw,2rem);background:var(--studio-paper);border:1px solid var(--edges);border-radius:clamp(1rem,2vw,1.5rem)}
 .production-chart-heading {display:flex;align-items:center;justify-content:space-between;gap:.75rem}
 .production-chart-heading h3 {font-size:clamp(1.3rem,2.6vw,2rem);line-height:1.1;letter-spacing:-.04em;margin:0}
 .production-chart-heading img {height:auto;flex:none}
@@ -37,9 +38,7 @@ article > #production {grid-column:1/-1;background:var(--feature)}
 .production-series li i {height:.65rem;background:var(--tr-green)}
 .production-series li:first-child i {background:var(--accent)}
 .production-series li small {grid-column:1/-1;color:var(--copy);font-size:.75rem;letter-spacing:0;line-height:1.35;text-transform:none;font-weight:400}
-.production-figure figcaption {color:var(--copy);border-top:1px solid var(--mist);padding-top:1rem;font-size:.75rem;line-height:1.5}
-@media(max-width:850px){.production-layout {grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){header .sections {grid-template-columns:repeat(3,minmax(0,1fr))}main .stats {padding-bottom:1.4rem}.production-layout {gap:1.5rem}.production-formats {gap:.6rem}}
+@media(max-width:700px){header .sections {grid-template-columns:repeat(3,minmax(0,1fr))}main .stats {padding-bottom:1.4rem}.production-formats {gap:.6rem}}
 @media(max-width:370px){.production-formats {grid-template-columns:1fr}.production-formats > div {display:grid;grid-template-columns:5rem 1fr;align-items:center;gap:.5rem}.production-formats span {margin:0}}
 </style>
 
@@ -94,11 +93,16 @@ article > #production {grid-column:1/-1;background:var(--feature)}
 <h2 class="headline" id="production-title">7,790<span>publications.</span></h2>
 <p>From full interviews and video cutdowns to Reels, Stories and social posts, our team kept six social platforms publishing throughout the year.</p>
 <div class="production-pace"><strong>156</strong><span>Publications per week<br>Across 50 weeks of reporting</span></div>
+<a class="more" href="#tray-production" aria-describedby="production-title">Learn more <span aria-hidden="true">+</span></a>
+</div>
+</div>
+<div class="fallback" id="tray-production" aria-labelledby="heading-production">
+<div class="bar"><small>Truth Report　 /　 01</small><a class="close" href="#production" aria-label="Close details">×</a></div>
+<div class="copy"><h2 id="heading-production">Content production</h2>
 <div class="production-formats" aria-label="Selected publishing formats">
 <div><strong>1,363</strong><span>Main-channel YouTube videos</span></div>
 <div><strong>1,446</strong><span>Facebook &amp; Instagram Reels</span></div>
 <div><strong>1,747</strong><span>Facebook &amp; Instagram Stories</span></div>
-</div>
 </div>
 <figure class="production-figure" id="publishing-output" aria-labelledby="production-chart-title">
 <div class="production-chart-heading"><h3 id="production-chart-title">What we published in 2026</h3><img src="media/tr-mark-ink.png" width="36" alt="" loading="lazy"></div>
@@ -112,6 +116,7 @@ article > #production {grid-column:1/-1;background:var(--feature)}
 </ul>
 
 </figure>
+</div>
 </div>
 </section>
 
