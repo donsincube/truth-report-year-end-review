@@ -66,6 +66,10 @@ progress();
 
 function openTray(dialog, target) {
   select(sections.indexOf(dialog.closest('section')));
+  const trigger = document.activeElement.getBoundingClientRect();
+  const drift = (center, viewport) => Math.max(-32, Math.min(32, (center - viewport / 2) * .12));
+  dialog.style.setProperty('--from-x', drift(trigger.left + trigger.width / 2, innerWidth) + 'px');
+  dialog.style.setProperty('--from-y', drift(trigger.top + trigger.height / 2, innerHeight) + 'px');
   dialog.showModal();
   dialog.scrollTop = target ? target.getBoundingClientRect().top - dialog.getBoundingClientRect().top - 90 : 0;
 }
@@ -74,7 +78,10 @@ for (const section of sections) {
   section.querySelector('.more').onclick = () => openTray(dialog);
   dialog.querySelector('.close').onclick = () => dialog.close();
   dialog.addEventListener('click', event => {
-    if (event.target === dialog && event.clientY < dialog.getBoundingClientRect().top) dialog.close();
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
   dialog.addEventListener('close', () => {
     progress();
