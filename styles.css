@@ -472,7 +472,13 @@ video.screen.playing {opacity:1}
 .laptop-nav span {margin-left:auto;background:#f3f4f5;padding:1% 1.5%;border-radius:.6cqw}
 .laptop-nav svg {width:2%}
 .laptop-nav span svg {width:1em;vertical-align:middle}
-.laptop-site .event-poster {left:3%;top:13%;width:94%;height:auto;object-fit:contain}
+.laptop-site a {display:block;pointer-events:auto;touch-action:manipulation}
+.laptop-site .event-poster {position:absolute;left:3%;top:13%;width:94%}
+.event-poster img {display:block;width:100%;height:auto}
+.laptop-news a {position:relative;min-width:0;border-radius:.6cqw}
+/* Extend each tap target into the surrounding whitespace, keeping neighbours separate. */
+.laptop-news a::after {content:"";position:absolute;inset:-1.5cqw -.6cqw -3cqw}
+.laptop-site a:is(:hover,:focus-visible,:active) {outline:2px solid #93cb53;outline-offset:0;filter:brightness(1.1)}
 .laptop-news {position:absolute;top:70%;left:3%;width:94%;display:grid;grid-template-columns:repeat(5,1fr);gap:1.25cqw}
 .laptop-news div {grid-column:1/-1;padding:0 0 .9cqw 4.5%;border-bottom:1px solid #ddd;color:#23263e;font:bold 1.95cqw/1.2 Arial,sans-serif}
 .laptop-news span {float:right;font-size:1.55cqw;font-weight:400}

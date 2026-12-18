@@ -9,7 +9,7 @@
 try { document.documentElement.dataset.theme = localStorage.getItem('report-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}
 </script>
 <script defer src="chapters.js?v=6"></script>
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 
 <style>
 /* Lead publishing card uses the report's existing colour and typography tokens. */
@@ -347,14 +347,16 @@ article > #production {grid-column:1/-1;background:var(--feature)}
     <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg> Search…　　　 ⌘K</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2a10 10 0 1 0 12 12A10 10 0 0 1 10 2Z"/></svg>
   </div>
-  <img class="screen event-poster" width="1500" height="500" loading="lazy" decoding="async" src="media/invest-banner.webp" alt="Is now the time to invest? Truth Report Business at the Protea Hotel, Stellenbosch, 20 January 2027.">
-  <div class="laptop-news" aria-hidden="true">
-    <div>Truth Report Politics<span>View all →</span></div>
-    <img loading="lazy" decoding="async" src="media/firearm.webp" alt="">
-    <img loading="lazy" decoding="async" src="media/coalition.webp" alt="">
-    <img loading="lazy" decoding="async" src="media/mayor.webp" alt="">
-    <img loading="lazy" decoding="async" src="media/sovereignty.webp" alt="">
-    <img loading="lazy" decoding="async" src="media/actionsa.webp" alt="">
+  <a class="event-poster" href="https://www.quicket.co.za/events/403713-truth-report-business-summit-2027-rob-hersov-dawie-roodt-magnus-heystek/#/" target="_blank" rel="noopener" aria-label="Book Truth Report Business Summit tickets for 20 January 2027 on Quicket (opens in a new tab)">
+    <img width="1500" height="500" loading="lazy" decoding="async" src="media/invest-banner.webp" alt="Is now the time to invest? Truth Report Business at the Protea Hotel, Stellenbosch, 20 January 2027.">
+  </a>
+  <div class="laptop-news">
+    <div aria-hidden="true">Truth Report Politics<span>View all →</span></div>
+    <a href="https://truthreport.co.za/new-firearm-regulations-what-you-need-to-know-now" target="_blank" rel="noopener" aria-label="New Firearm Regulations: What You Need to Know Now (opens in a new tab)" title="New Firearm Regulations: What You Need to Know Now"><img loading="lazy" decoding="async" src="media/firearm.webp" alt=""></a>
+    <a href="https://truthreport.co.za/democratic-alliance-warns-johannesburg-18-party-coalition-is-doomed" target="_blank" rel="noopener" aria-label="Democratic Alliance Warns Johannesburg 18-Party Coalition Is Doomed (opens in a new tab)" title="Democratic Alliance Warns Johannesburg 18-Party Coalition Is Doomed"><img loading="lazy" decoding="async" src="media/coalition.webp" alt=""></a>
+    <a href="https://truthreport.co.za/if-i-ran-johannesburg-what-would-change-in-100-days" target="_blank" rel="noopener" aria-label="If I Ran Johannesburg, What Would Change in 100 Days? (opens in a new tab)" title="If I Ran Johannesburg, What Would Change in 100 Days?"><img loading="lazy" decoding="async" src="media/mayor.webp" alt=""></a>
+    <a href="https://truthreport.co.za/the-myth-of-sovereignty-why-great-powers-always-win" target="_blank" rel="noopener" aria-label="The Myth of Sovereignty: Why Great Powers Always Win (opens in a new tab)" title="The Myth of Sovereignty: Why Great Powers Always Win"><img loading="lazy" decoding="async" src="media/sovereignty.webp" alt=""></a>
+    <a href="https://truthreport.co.za/is-actionsa-becoming-everything-it-once-promised-to-fight" target="_blank" rel="noopener" aria-label="Is ActionSA Becoming Everything It Once Promised to Fight? (opens in a new tab)" title="Is ActionSA Becoming Everything It Once Promised to Fight?"><img loading="lazy" decoding="async" src="media/actionsa.webp" alt=""></a>
   </div>
 </div>
 </div>
