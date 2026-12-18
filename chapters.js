@@ -57,33 +57,57 @@ let measurePlayback, syncVisible;
 if ('IntersectionObserver' in window) {
   const visible = new Set();
   const pending = new Map();
-  const requestedAt = new WeakMap();
+  const group = new Set(document.querySelectorAll('.phone-scene video, .timeline-films video'));
+  const queue = new Set();
+  const downloads = new Map();
   const stagger = new Map([...document.querySelectorAll('.timeline-films video')]
     .map((video, i) => [video, i * 85]));
   function canPlay(video) {
     return visible.has(video) && !document.hidden && !reducedMotion.matches &&
       !document.querySelector('dialog[open]');
   }
+  // These five short clips can share a viewport. Finish each small file
+  // before playback so the decoders never compete for a slow connection.
+  function drainQueue() {
+    while (queue.size && downloads.size < 2) {
+      const video = queue.values().next().value;
+      queue.delete(video);
+      if (canPlay(video)) download(video);
+    }
+  }
+  async function download(video) {
+    const controller = new AbortController();
+    downloads.set(video, controller);
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(video.dataset.src, {signal: controller.signal});
+      if (!response.ok) throw new Error('Video unavailable');
+      const clip = await response.blob();
+      if (downloads.get(video) !== controller || !canPlay(video)) return;
+      // Reuse this URL for the life of the page, including return visits.
+      video.src = URL.createObjectURL(clip);
+      playVideo(video);
+    } catch {
+      if (downloads.get(video) === controller && canPlay(video)) streamVideo(video);
+    } finally {
+      clearTimeout(timeout);
+      if (downloads.get(video) === controller) downloads.delete(video);
+      drainQueue();
+    }
+  }
+  function streamVideo(video) {
+    video.src = video.dataset.src;
+    playVideo(video);
+  }
   function startVideo(video) {
     pending.delete(video);
-    requestedAt.delete(video);
     if (!canPlay(video)) return;
-    if (video.readyState >= 2 && !video.error) return playBuffered(video);
-    requestedAt.set(video, performance.now());
-    video.preload = 'auto';
-    video.src = video.dataset.src;
-    // Some mobile browsers defer buffering until play() is called.
-    armFallback(video);
+    if (group.has(video) && window.AbortController && window.fetch && URL.createObjectURL) {
+      queue.add(video);
+      drainQueue();
+    } else streamVideo(video);
   }
-  function armFallback(video) {
-    clearTimeout(pending.get(video));
-    pending.set(video, setTimeout(() => playBuffered(video), 1800));
-  }
-  function playBuffered(video) {
-    clearTimeout(pending.get(video));
-    pending.delete(video);
-    requestedAt.delete(video);
-    if (!canPlay(video)) return;
+  function playVideo(video) {
     video.muted = true;
     video.play()?.catch(() => {
       if (video.paused) video.classList.remove('playing');
@@ -93,19 +117,21 @@ if ('IntersectionObserver' in window) {
     if (!canPlay(video)) {
       clearTimeout(pending.get(video));
       pending.delete(video);
-      requestedAt.delete(video);
+      queue.delete(video);
+      downloads.get(video)?.abort();
+      downloads.delete(video);
       video.pause();
       video.classList.remove('playing');
       // Release the connection if we scrolled away before the first frame.
-      if (video.hasAttribute('src') && video.readyState < 2 && !video.currentTime) {
+      if (video.hasAttribute('src') && !video.src.startsWith('blob:') && video.readyState < 2 && !video.currentTime) {
         video.preload = 'none';
         video.removeAttribute('src');
         video.load();
       }
       return;
     }
-    if (pending.has(video) || !video.paused) return;
-    if (video.readyState >= 2 && !video.error) return playBuffered(video);
+    if (pending.has(video) || queue.has(video) || downloads.has(video) || !video.paused) return;
+    if (video.hasAttribute('src') && !video.error) return playVideo(video);
     // Ignore quick passes and spread out the four timeline decoder starts.
     pending.set(video, setTimeout(() => startVideo(video), 140 + (stagger.get(video) || 0)));
   }
@@ -138,20 +164,17 @@ if ('IntersectionObserver' in window) {
     cues.forEach(cue => cueObserver.observe(cue));
   };
   videos.forEach(video => {
-    function checkBuffer() {
-      if (!pending.has(video) || !requestedAt.has(video)) return;
-      // Give congested connections more headroom without delaying fast starts.
-      const elapsed = (performance.now() - requestedAt.get(video)) / 1000;
-      const target = Math.min(4, Math.max(2.5, elapsed * .9));
-      if (video.buffered.length && video.buffered.end(0) >= target) playBuffered(video);
-      else armFallback(video);
-    }
-    video.addEventListener('progress', checkBuffer);
-    video.addEventListener('loadeddata', checkBuffer);
     video.addEventListener('playing', () => {
       if (!video.paused) video.classList.add('playing');
     });
-    video.addEventListener('error', () => video.classList.remove('playing'));
+    video.addEventListener('error', () => {
+      video.classList.remove('playing');
+      if (video.src.startsWith('blob:')) {
+        URL.revokeObjectURL(video.src);
+        video.removeAttribute('src');
+        if (canPlay(video)) streamVideo(video);
+      }
+    });
   });
   syncVisible = () => visible.forEach(syncVideo);
   window.addEventListener('online', syncVisible);
