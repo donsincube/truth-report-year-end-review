@@ -35,9 +35,10 @@ if ('IntersectionObserver' in window) {
   scenes.forEach(loadScene);
 }
 
-const screenImage = document.querySelector('img.screen');
-screenImage.onerror = () => { screenImage.hidden = true; };
-if (screenImage.complete && !screenImage.naturalWidth) screenImage.hidden = true;
+document.querySelectorAll('img.screen').forEach(image => {
+  image.onerror = () => { image.hidden = true; };
+  if (image.complete && !image.naturalWidth) image.hidden = true;
+});
 
 theme.onclick = () => {
   setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
