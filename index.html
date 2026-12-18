@@ -9,7 +9,7 @@
 try { document.documentElement.dataset.theme = localStorage.getItem('report-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}
 </script>
 <script defer src="chapters.js?v=6"></script>
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 
 <style>
 /* Lead publishing card uses the report's existing colour and typography tokens. */
@@ -340,7 +340,23 @@ article > #production {grid-column:1/-1;background:var(--feature)}
 <section id="c7" aria-labelledby="title7">
 <div class="screen-art event-art">
 <img class="scene" width="1200" height="675" loading="lazy" decoding="async" alt="" data-original="media/membership.jpg" src="media/membership.webp">
-<img class="screen event-poster" width="1500" height="500" loading="lazy" decoding="async" src="media/invest-banner.webp" alt="Is now the time to invest? Truth Report Business at the Protea Hotel, Stellenbosch, 20 January 2027.">
+<div class="laptop-site">
+  <div class="laptop-nav" aria-hidden="true">
+    <img loading="lazy" src="media/logo-tr.svg" alt="">
+    Politics　 Money　 Sport　 │　 Predictions　 Contributors
+    <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg> Search…　　　 ⌘K</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2a10 10 0 1 0 12 12A10 10 0 0 1 10 2Z"/></svg>
+  </div>
+  <img class="screen event-poster" width="1500" height="500" loading="lazy" decoding="async" src="media/invest-banner.webp" alt="Is now the time to invest? Truth Report Business at the Protea Hotel, Stellenbosch, 20 January 2027.">
+  <div class="laptop-news" aria-hidden="true">
+    <div>Truth Report Politics<span>View all →</span></div>
+    <img loading="lazy" decoding="async" src="media/firearm.webp" alt="">
+    <img loading="lazy" decoding="async" src="media/coalition.webp" alt="">
+    <img loading="lazy" decoding="async" src="media/mayor.webp" alt="">
+    <img loading="lazy" decoding="async" src="media/sovereignty.webp" alt="">
+    <img loading="lazy" decoding="async" src="media/actionsa.webp" alt="">
+  </div>
+</div>
 </div>
 <div class="story">
 <small>08 / 09</small>
