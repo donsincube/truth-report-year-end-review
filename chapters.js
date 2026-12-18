@@ -50,7 +50,7 @@ const links = [...nav.querySelectorAll('a')];
 const sections = links.map(link => document.querySelector(link.hash));
 let current;
 const header = nav.closest('header');
-const indicator = nav.querySelector('.ink i');
+const indicator = nav.querySelector('.ink');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 // Exclude the sticky header and keep video independent of image preloading.
 let measurePlayback, syncVisible;
@@ -182,40 +182,99 @@ if ('IntersectionObserver' in window) {
   window.addEventListener('pageshow', syncVisible);
 }
 
+// The moving surface masks the same grid as the real links, so even a
+// partially covered label has the correct contrast in both themes.
+const liquid = window.CSS?.supports('clip-path', 'polygon(0 0,100% 0,0 100%)');
+if (liquid) {
+  for (const link of links) {
+    const label = document.createElement('span');
+    label.textContent = link.textContent;
+    indicator.append(label);
+  }
+}
+
+// Sample both semicircles and the straight sides in a stable order.
+// Each point can then lag behind the leading edge by a different amount.
+function pill(width) {
+  const points = [];
+  const radius = 11;
+  const side = width / 2 - radius;
+  for (const sign of [1, -1]) {
+    for (let i = 0; i <= 16; i++) {
+      const angle = Math.PI * (i / 16 - .5);
+      points.push([sign * (side + radius * Math.cos(angle)), sign * radius * Math.sin(angle)]);
+    }
+    for (let i = 1; i < 16; i++) points.push([sign * side * (1 - i / 8), sign * radius]);
+  }
+  return points;
+}
+let outline, destination, motion;
+function paint(points) {
+  outline = points;
+  indicator.style.clipPath = 'polygon(' + points.map(([x,y]) =>
+    x.toFixed(2) + 'px ' + y.toFixed(2) + 'px').join(',') + ')';
+}
 function select(index, animate = true) {
   const next = links[index];
-  if (animate && current === next) return;
-  const start = indicator.getBoundingClientRect();
+  if (current !== next) {
+    current?.removeAttribute('aria-current');
+    next.setAttribute('aria-current', 'location');
+    current = next;
+  } else if (animate) return;
+  if (!liquid) return;
   const origin = nav.getBoundingClientRect();
-  current?.removeAttribute('aria-current');
-  next.setAttribute('aria-current', 'location');
-  current = next;
-  indicator.getAnimations?.().forEach(animation => animation.cancel());
-  const width = next.offsetWidth;
-  const endX = next.offsetLeft;
-  const endY = next.offsetTop + (next.offsetHeight - 22) / 2;
-  const shape = (x,y,sx,sy) => `translate(${x}px,${y}px) scale(${sx},${sy})`;
-  const end = shape(endX,endY,1,1);
-  indicator.style.width = width + 'px';
-  indicator.style.transform = end;
-  if (!indicator.animate || !animate || reducedMotion.matches || !start.width) return;
+  const box = next.getBoundingClientRect();
+  const x = box.left - origin.left + box.width / 2;
+  const y = box.top - origin.top + box.height / 2;
+  const key = [x,y,box.width].join('/');
+  if (destination === key && !reducedMotion.matches) return;
+  destination = key;
+  cancelAnimationFrame(motion);
+  const local = pill(box.width);
+  const end = local.map(([u,v]) => [x + u, y + v]);
+  if (!outline || !animate || reducedMotion.matches) {
+    paint(end);
+    nav.classList.add('liquid');
+    return;
+  }
 
-  // Start from the visible shape, including a move interrupted mid-flight.
-  const x = start.left + start.width / 2 - origin.left - width / 2;
-  const y = start.top + start.height / 2 - origin.top - 11;
-  const dx = endX - x;
-  const dy = endY - y;
+  // Retarget the actual contour when a second tap interrupts a jump.
+  const start = outline;
+  const center = axis => start.reduce((sum,point) => sum + point[axis], 0) / start.length;
+  const dx = x - center(0);
+  const dy = y - center(1);
   const distance = Math.hypot(dx,dy);
-  if (distance < 1) return;
-  const stretch = 1 + Math.min(.28,distance / (width * 8));
-  const crossingRows = Math.abs(dy) > 10;
-  indicator.animate([
-    {transform:shape(x,y,start.width / width,start.height / 22), easing:'cubic-bezier(.4,0,.7,.65)'},
-    {offset:.35, transform:shape(x + dx*.32,y + dy*.32,crossingRows ? .88 : stretch,crossingRows ? 1.16 : 1/stretch), easing:'cubic-bezier(.15,.6,.25,1)'},
-    {offset:.8, transform:shape(endX,endY,.97,1.03), easing:'ease-out'},
-    {transform:end}
-  ], {duration:Math.min(510,310 + distance*.35)});
-
+  if (distance < 1) return paint(end);
+  const vertical = Math.abs(dy) > Math.abs(dx);
+  const direction = Math.sign(vertical ? dy : dx);
+  const lag = Math.min(vertical ? .2 : .26, (vertical ? 10 : box.width * .44) / distance);
+  const duration = Math.min(720, 500 + Math.sqrt(distance) * 8);
+  const launch = performance.now();
+  function move(now) {
+    const t = Math.max(0, (now - launch) / duration);
+    if (t >= 1 || reducedMotion.matches) return paint(end);
+    const impact = Math.max(0, (t - .61) / .39);
+    const recoil = Math.sin(impact * Math.PI * 2) * (1 - impact) ** 1.6;
+    const pull = Math.sin(Math.PI * Math.min(1,t / .73)) ** 2;
+    paint(local.map(([u,v],i) => {
+      const axis = vertical ? v / 11 : u * 2 / box.width;
+      const delay = lag * (1 - direction * axis) / 2;
+      const phase = Math.min(1, Math.max(0,(t - delay) / (.72 - lag)));
+      const travel = phase * phase * (3 - 2 * phase);
+      // Narrow the waist under tension, then flatten and rebound at impact.
+      const pinch = vertical
+        ? pull * (.57 * (1 - axis * axis) ** 3 + .18 * axis ** 8)
+        : .6 * pull * (1 - axis * axis) ** 2;
+      const along = direction * (vertical ? 4 : 9) * recoil;
+      const a = start[i][0] + (end[i][0] - start[i][0]) * travel;
+      const b = start[i][1] + (end[i][1] - start[i][1]) * travel;
+      return vertical
+        ? [a + u * (.09 * recoil - pinch), b + along - v * .22 * recoil]
+        : [a + along - u * .12 * recoil, b + v * (.22 * recoil - pinch)];
+    }));
+    motion = requestAnimationFrame(move);
+  }
+  motion = requestAnimationFrame(move);
 }
 const meter = document.querySelector('.meter div');
 let rows = [];

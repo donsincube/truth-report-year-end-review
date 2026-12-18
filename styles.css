@@ -324,11 +324,16 @@ html {scroll-padding-top:calc(var(--header-height,6rem) + .5rem)}
 header {display:grid;grid-template-columns:auto 1fr auto;gap:0 1rem;padding:.2rem 4vw}
 header small {text-align:left}
 header .sections {position:relative;isolation:isolate;grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0 .4rem;padding:0;margin:auto;width:min(100%,52rem)}
-header .sections a {height:32px;min-height:0;border:0;background:none;color:var(--ink);padding:0;font-size:.875rem;position:relative;isolation:isolate}
+header .sections a,.ink span {font-size:.875rem}
+header .sections a {height:32px;min-height:0;border:0;background:none;color:var(--ink);padding:0;position:relative;isolation:isolate}
 .sections a::before {content:"";height:22px;position:absolute;inset:50% 0 auto;transform:translateY(-50%);border-radius:2rem;background:color-mix(in srgb,var(--tr-green) 15%,transparent);z-index:-1}
-#top .sections a[aria-current] {color:#101419}
-.ink {position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
-.ink i {position:absolute;top:0;left:0;height:22px;border-radius:2rem;background:var(--green)}
+#top .sections:not(.liquid) a[aria-current] {color:#101419}
+.sections:not(.liquid) a[aria-current]::before {background:var(--green)}
+.ink {display:none}
+/* Clip a second, dark copy of the labels with the moving green surface.
+   The links themselves stay still and retain focus and pointer handling. */
+.liquid .ink {display:grid;grid-template-columns:inherit;gap:inherit;position:absolute;inset:0;pointer-events:none;z-index:1;background:var(--green);color:#101419}
+.ink span {display:grid;user-select:none;place-items:center;height:32px;line-height:1.25;font-weight:650}
 .sections a:focus-visible {outline:2px solid var(--accent);outline-offset:0}
 .bar {color:var(--ink)}
 
@@ -424,7 +429,7 @@ dialog {max-height:calc(100vh - 2 * var(--tray-gap));max-height:calc(100dvh - 2 
   .stats {grid-template-columns:1fr}
   .stats > div {display:grid;grid-template-columns:5.8rem 1fr;align-items:center}
   .stats span {margin:0}
-  header .sections a {font-size:.78rem}
+  header .sections a,.ink span {font-size:.78rem}
   header small {font-size:.62rem}
 }
 .scene[hidden],.missing-art .screen-art,.missing-art .studio-frame {display:none}
@@ -544,6 +549,7 @@ article section:has(.fallback:target),article section:has(.fallback :target) {is
   * {scroll-behavior:auto}
 }
 @media (forced-colors:active) {
+  .liquid .ink {display:none}
   .sections a[aria-current] {outline:2px solid Highlight}
   .network-series i {border-bottom:4px solid CanvasText}
 }
