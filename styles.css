@@ -479,7 +479,31 @@ video.screen.playing {opacity:1}
 /* Extend each tap target into the surrounding whitespace, keeping neighbours separate. */
 .laptop-news a::after {content:"";position:absolute;inset:-1.5cqw -.6cqw -3cqw}
 .laptop-site a:is(:hover,:focus-visible,:active) {outline:2px solid #93cb53;outline-offset:0;filter:brightness(1.1)}
-.laptop-news {position:absolute;top:70%;left:3%;width:94%;display:grid;grid-template-columns:repeat(5,1fr);gap:1.25cqw}
+/* Let the article markers sit over the white margin below the artwork. */
+.laptop-site a::before {
+  content:"";position:absolute;z-index:1;right:0;bottom:-2.4cqw;
+  width:clamp(10px,4.4cqw,17px);aspect-ratio:1;border-radius:50%;
+  background:#101a1a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13 13 3M4 3h9v9' fill='none' stroke='%23c0ee90' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/60% no-repeat;
+  box-shadow:0 0 0 1px #ffffffbd,0 1px 3px #0004;
+}
+.laptop-site .event-poster::before {
+  top:-1cqw;right:-1cqw;bottom:auto;width:clamp(14px,6cqw,22px);
+}
+.laptop-news a:nth-of-type(1) {--cue-delay:300ms}
+.laptop-news a:nth-of-type(2) {--cue-delay:450ms}
+.laptop-news a:nth-of-type(3) {--cue-delay:600ms}
+.laptop-news a:nth-of-type(4) {--cue-delay:750ms}
+.laptop-news a:nth-of-type(5) {--cue-delay:900ms}
+@media (prefers-reduced-motion:no-preference) {
+  .laptop-site.cue-visible a::before {
+    animation:link-pulse 5s cubic-bezier(.4,0,.2,1) var(--cue-delay,0ms) infinite;
+  }
+  @keyframes link-pulse {
+    0%,21%,100% {transform:scale(1)}
+    9% {transform:scale(1.12);box-shadow:0 0 0 1px #d5ffaf,0 0 0 3px #9ddd624d}
+  }
+}
+.laptop-news {position:absolute;top:69.6%;left:3%;width:94%;display:grid;grid-template-columns:repeat(5,1fr);gap:1.25cqw}
 .laptop-news div {grid-column:1/-1;padding:0 0 .9cqw 4.5%;border-bottom:1px solid #ddd;color:#23263e;font:bold 1.95cqw/1.2 Arial,sans-serif}
 .laptop-news span {float:right;font-size:1.55cqw;font-weight:400}
 .laptop-news img {display:block;width:100%;aspect-ratio:16/9;border-radius:.6cqw}

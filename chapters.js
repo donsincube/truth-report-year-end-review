@@ -192,7 +192,7 @@ if ('IntersectionObserver' in window) {
   }
   const videos = document.querySelectorAll('video.screen');
   // The badges can enter much later than the video, especially on phones.
-  const cues = document.querySelectorAll('.watch-cue, .timeline-links');
+  const cues = document.querySelectorAll('.watch-cue, .timeline-links, .laptop-site');
   function updateCues(entries) {
     for (const {target, intersectionRatio} of entries) {
       if (intersectionRatio >= .8) target.classList.add('cue-visible');
