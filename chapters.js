@@ -76,13 +76,25 @@ if ('IntersectionObserver' in window) {
     }
   }
   const videos = document.querySelectorAll('video.screen');
-  let playback, inset;
+  // The badges can enter much later than the video, especially on phones.
+  const cues = document.querySelectorAll('.watch-cue, .timeline-links');
+  function updateCues(entries) {
+    for (const {target, intersectionRatio} of entries) {
+      if (intersectionRatio >= .8) target.classList.add('cue-visible');
+      else if (!intersectionRatio) target.classList.remove('cue-visible');
+    }
+  }
+  let playback, cueObserver, inset;
   measurePlayback = height => {
     if (height === inset) return;
     inset = height;
     playback?.disconnect();
-    playback = new IntersectionObserver(updatePlayback, {rootMargin: '-' + height + 'px 0px 0px'});
+    cueObserver?.disconnect();
+    const rootMargin = '-' + height + 'px 0px 0px';
+    playback = new IntersectionObserver(updatePlayback, {rootMargin});
+    cueObserver = new IntersectionObserver(updateCues, {rootMargin, threshold: [0, .8]});
     videos.forEach(video => playback.observe(video));
+    cues.forEach(cue => cueObserver.observe(cue));
   };
   videos.forEach(video => {
     video.addEventListener('playing', () => {
