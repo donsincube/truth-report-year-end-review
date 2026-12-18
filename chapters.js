@@ -35,7 +35,7 @@ if ('IntersectionObserver' in window) {
   scenes.forEach(loadScene);
 }
 
-const screenImage = document.querySelector('.screen');
+const screenImage = document.querySelector('img.screen');
 screenImage.onerror = () => { screenImage.hidden = true; };
 if (screenImage.complete && !screenImage.naturalWidth) screenImage.hidden = true;
 
@@ -51,6 +51,36 @@ let current;
 const header = nav.closest('header');
 const indicator = nav.querySelector('.ink i');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const interview = document.querySelector('video.screen');
+if (interview && 'IntersectionObserver' in window) {
+  let inView = false;
+  const showStill = () => interview.classList.remove('playing');
+  function syncInterview() {
+    if (!inView || document.hidden || reducedMotion.matches) {
+      interview.pause();
+      showStill();
+      return;
+    }
+    interview.muted = true;
+    if (!interview.hasAttribute('src')) interview.src = interview.dataset.src;
+    interview.play()?.catch(() => {
+      if (interview.paused) showStill();
+    });
+  }
+  interview.addEventListener('playing', () => {
+    if (!interview.paused) interview.classList.add('playing');
+  });
+  interview.addEventListener('error', showStill);
+  // Keep the video separate from the images' 400px preload window.
+  new IntersectionObserver(entries => {
+    inView = entries[entries.length - 1].isIntersecting;
+    syncInterview();
+  }).observe(interview.closest('.phone-scene'));
+  document.addEventListener('visibilitychange', syncInterview);
+  reducedMotion.addEventListener?.('change', syncInterview);
+  window.addEventListener('pageshow', syncInterview);
+}
+
 function select(index, animate = true) {
   const next = links[index];
   if (animate && current === next) return;
