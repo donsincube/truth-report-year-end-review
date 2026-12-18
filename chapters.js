@@ -52,6 +52,55 @@ let current;
 const header = nav.closest('header');
 const indicator = nav.querySelector('.ink');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+// Sample the monitor itself. Only one download and decoder drive both surfaces.
+function reflectMonitor() {
+  const glass = document.querySelector('.studio-art .reflection');
+  const ctx = glass?.getContext('2d');
+  if (!ctx) return;
+  const video = document.querySelector('video.monitor');
+  const still = document.querySelector('img.monitor');
+  const sample = document.createElement('canvas');
+  const size = glass.width;
+  sample.width = sample.height = size;
+  const buffer = sample.getContext('2d');
+  if (!buffer) return;
+  const distort = n => size * (.5 + n * (.72 + .86 * n * n));
+  const strips = Array.from({length:size / 4}, (_, i) => {
+    const left = distort(i * 4 / size - .5);
+    return [left, distort((i+1) * 4 / size - .5) - left, i * 4];
+  });
+  function reflect(source) {
+    const w = source.videoWidth || source.naturalWidth;
+    const h = source.videoHeight || source.naturalHeight;
+    if (!w || !h) return;
+    // Compress the perimeter to suggest convex glass. Preserve the original
+    // lens highlights with the screen blend and feathered edge in CSS.
+    buffer.drawImage(source,(w-h)/2,0,h,h,0,0,size,size);
+    for (const [left,width,x] of strips) {
+      ctx.drawImage(sample,left,0,width,size,x,0,4,size);
+    }
+  }
+  function poster() { if (video.paused) reflect(still); }
+  still.addEventListener('load',poster);
+  if (still.complete) poster();
+  let frame;
+  function update() {
+    if (video.paused || document.hidden || reducedMotion.matches) return;
+    reflect(video);
+    frame = video.requestVideoFrameCallback?.(update);
+  }
+  video.addEventListener('playing', () => {
+    if (frame !== undefined) video.cancelVideoFrameCallback?.(frame);
+    update();
+  });
+  video.addEventListener('pause', () => {
+    if (frame !== undefined) video.cancelVideoFrameCallback?.(frame);
+    poster();
+  });
+  if (!video.requestVideoFrameCallback) video.addEventListener('timeupdate',update);
+}
+reflectMonitor();
+
 // Exclude the sticky header and keep video independent of image preloading.
 let measurePlayback, syncVisible;
 if ('IntersectionObserver' in window) {
@@ -323,15 +372,74 @@ if ('ResizeObserver' in window) {
 select(Math.max(0,links.findIndex(link => link.hash === location.hash)),false);
 measure();
 
+const narrow = matchMedia('(max-width: 700px)');
+const trayMotion = new WeakMap();
+function animateTray(dialog, closing = false) {
+  const previous = trayMotion.get(dialog);
+  const instant = reducedMotion.matches || !dialog.animate;
+  if (instant) {
+    previous?.cancel();
+    if (closing) dialog.close();
+    return;
+  }
+
+  // Take the current pose before cancelling an entrance interrupted by a tap.
+  const pose = getComputedStyle(dialog);
+  const start = {transform: pose.transform, opacity: pose.opacity};
+  previous?.cancel();
+  const mobile = narrow.matches;
+  const button = dialog.closest('section').querySelector('.more').getBoundingClientRect();
+  const drift = (center, viewport) => Math.max(-1, Math.min(1, 2 * center / viewport - 1));
+  const x = drift(button.left + button.width / 2, innerWidth) * (mobile ? 5 : 22);
+  const y = mobile ? 36 : 16 + drift(button.top + button.height / 2, innerHeight) * 12;
+  const shape = (travel, width, height) =>
+    `translate(${x * travel}px,${y * travel}px) scale(${width},${height})`;
+  const rest = {transform: shape(0,1,1), opacity: 1};
+  const folded = {transform: shape(1,.94,.88), opacity: 0};
+  const soften = 'cubic-bezier(.22,.65,.28,1)';
+  const settle = 'cubic-bezier(.35,0,.2,1)';
+  // Stretch into the lift, compress gently on arrival, then settle once.
+  const enter = [
+    {...folded, easing: 'cubic-bezier(.32,0,.25,1)'},
+    {offset:.46, transform:shape(-.12,.992,1.012), opacity:1, easing:settle},
+    {offset:.7, transform:shape(.055,1.006,.994), easing:settle},
+    rest
+  ];
+  const exit = [
+    {...start, easing:soften},
+    {offset:.28, transform:shape(-.065,1.005,.994), opacity:1, easing:'cubic-bezier(.5,0,.76,.45)'},
+    folded
+  ];
+  const interrupted = closing && previous?.playState === 'running';
+  const frames = interrupted ? [{...start, easing:'ease-in'}, folded] : closing ? exit : enter;
+  const duration = closing ? (mobile ? 360 : 320) : (mobile ? 640 : 570);
+  if (closing) dialog.classList.add('is-closing');
+  const animation = dialog.animate(frames, {duration, fill:closing ? 'forwards' : 'none'});
+  trayMotion.set(dialog, animation);
+  animation.onfinish = () => {
+    if (trayMotion.get(dialog) !== animation) return;
+    trayMotion.delete(dialog);
+    if (closing && dialog.open) dialog.close();
+    animation.cancel();
+  };
+}
+function closeTray(dialog) {
+  if (dialog.open && !dialog.classList.contains('is-closing')) animateTray(dialog, true);
+}
+reducedMotion.addEventListener?.('change', () => {
+  if (reducedMotion.matches) {
+    const open = document.querySelector('dialog[open]');
+    if (open) trayMotion.get(open)?.finish();
+  }
+});
+
 function openTray(dialog, target) {
   select(sections.indexOf(dialog.closest('section')));
-  const trigger = document.activeElement.getBoundingClientRect();
-  const drift = (center, viewport) => Math.max(-32, Math.min(32, (center - viewport / 2) * .12));
-  dialog.style.setProperty('--from-x', drift(trigger.left + trigger.width / 2, innerWidth) + 'px');
-  dialog.style.setProperty('--from-y', drift(trigger.top + trigger.height / 2, innerHeight) + 'px');
+  dialog.classList.remove('is-closing');
   dialog.showModal();
   syncVisible?.();
   dialog.scrollTop = target ? target.getBoundingClientRect().top - dialog.getBoundingClientRect().top - 90 : 0;
+  animateTray(dialog);
 }
 if (typeof document.createElement('dialog').showModal === 'function') {
   document.querySelectorAll('.fallback').forEach(content => {
@@ -355,15 +463,23 @@ if (typeof document.createElement('dialog').showModal === 'function') {
     dialog.querySelector('.close').replaceWith(close);
     close.onclick = event => {
       event.preventDefault();
-      dialog.close();
+      closeTray(dialog);
     };
+    dialog.addEventListener('cancel', event => {
+      event.preventDefault();
+      closeTray(dialog);
+    });
     dialog.addEventListener('click', event => {
       if (event.target !== dialog) return;
       const bounds = dialog.getBoundingClientRect();
       if (event.clientX < bounds.left || event.clientX > bounds.right ||
-          event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+          event.clientY < bounds.top || event.clientY > bounds.bottom) closeTray(dialog);
     });
     dialog.addEventListener('close',() => {
+      if (dialog.open) return;
+      trayMotion.get(dialog)?.cancel();
+      trayMotion.delete(dialog);
+      dialog.classList.remove('is-closing');
       syncVisible?.();
       if (location.hash && dialog.contains(document.getElementById(location.hash.slice(1)))) {
         history.replaceState(null,'','#' + section.id);
@@ -387,7 +503,6 @@ if (typeof document.createElement('dialog').showModal === 'function') {
   deepLink();
 }
 
-const narrow = matchMedia('(max-width: 700px)');
 function drawSignals() {
   const paths = document.createDocumentFragment();
   for (let i = 0; i < 48; i++) {

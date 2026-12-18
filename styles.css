@@ -250,14 +250,12 @@ dialog {
 }
 dialog::backdrop {background:#060b1099;backdrop-filter:blur(5px)}
 @media (prefers-reduced-motion:no-preference) {
-  dialog[open] {animation:float-in .34s cubic-bezier(.2,.85,.22,1.04)}
-  dialog[open]::backdrop {animation:tray-shade .24s ease-out}
+  dialog[open]::backdrop {opacity:1;transition:opacity .32s ease-out}
+  dialog.is-closing::backdrop {opacity:0;transition:opacity .28s ease-in}
+  @starting-style {
+    dialog[open]::backdrop {opacity:0}
+  }
 }
-@keyframes float-in {
-  from {opacity:0;transform:translate(clamp(calc(-.6 * var(--tray-gap)), var(--from-x,0px), calc(.6 * var(--tray-gap))), clamp(calc(-.6 * var(--tray-gap)), var(--from-y,18px), calc(.6 * var(--tray-gap)))) scale(.96)}
-  to {opacity:1;transform:none}
-}
-@keyframes tray-shade {from {opacity:0} to {opacity:1}}
 html:has(dialog[open]) {overflow:hidden}
 .bar {position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; background:var(--studio-paper); padding:.9rem 5%; border-bottom:1px solid var(--mist)}
 .close {border:none; padding:0}
@@ -288,14 +286,14 @@ section,section + section {position:relative;isolation:isolate;overflow:hidden;m
 .scene {width:100%;height:clamp(13rem,23vw,26rem);object-fit:cover;object-position:center;display:block}
 .story,.closing {padding:clamp(1.5rem,3.8vw,4rem)}
 .story small,.closing small {color:var(--green);font-size:.8125rem}
-.story h2,.closing h2 {font-size:clamp(2.25rem,4.5vw,5rem);margin:.75rem 0;line-height:1}
+.story h2,.closing h2 {font-size:clamp(1.8rem,4vw,4.25rem);margin:.75rem 0;line-height:1}
 .story p,.closing p {margin:.75rem 0 1.3rem;line-height:1.5}
 #c1 {background:#e0eccf;color:#152410}
 #c1 small {color:#3c601f}
 #c1 .story {max-width:58rem}
 #c1 h2 {font-size:clamp(2.65rem,8vw,8rem)}
 #c8 {background:#233225}
-.closing {max-width:80rem;margin:auto}
+.closing {max-width:65rem;margin:auto}
 .return {
   justify-self:center;
   display:grid;
@@ -308,11 +306,11 @@ section,section + section {position:relative;isolation:isolate;overflow:hidden;m
 }
 .return:hover {background:#99cf5f}
 .return:focus-visible {outline:3px solid var(--accent)}
-#c1 .studio-frame,#c8 .scene {height:clamp(14rem,29vw,32rem)}
+#c1 .studio-frame {height:clamp(14rem,29vw,32rem)}
 @media (min-width:901px) {
-  #c1,#c8 {display:grid;grid-template-columns:1.1fr 1fr;align-items:center}
-  #c1 .studio-frame,#c8 .scene {position:absolute;inset:0 0 0 auto;width:47%;height:100%;object-position:center}
-  #c1 .story,#c8 .closing {grid-column:1}
+  #c1 {display:grid;grid-template-columns:1.1fr 1fr;align-items:center}
+  #c1 .studio-frame {position:absolute;inset:0 0 0 auto;width:47%;height:100%;object-position:center}
+  #c1 .story {grid-column:1}
   #c1 h2 {font-size:clamp(3rem,5vw,6rem)}
 }
 .close {border-radius:50%;width:2.75rem;height:2.75rem;padding:0;font-size:1.5rem}
@@ -409,7 +407,7 @@ main #c1 .story small,main .closing small {color:var(--accent)}
 .story {display:flex;flex-direction:column;align-items:flex-start;flex:1}
 .story .more {margin-top:auto}
 article section {display:flex;flex-direction:column;min-width:0}
-@media(min-width:901px){article #c1,article #c8 {display:grid}}
+@media(min-width:901px){article #c1 {display:grid}}
 .copy,.story,.closing {overflow-wrap:anywhere}
 .copy h2 {font-size:clamp(1.75rem,4vw,3rem);line-height:1.1;text-wrap:balance}
 .copy a {text-decoration-color:var(--accent)}
@@ -433,7 +431,7 @@ dialog {max-height:calc(100vh - 2 * var(--tray-gap));max-height:calc(100dvh - 2 
   header small {font-size:.62rem}
 }
 .scene[hidden],.missing-art .screen-art,.missing-art .studio-frame {display:none}
-article #c1.missing-art,article #c8.missing-art {display:block}
+article #c1.missing-art {display:block}
 .screen-art {position:relative;display:block;aspect-ratio:822/456;overflow:hidden}
 .screen-art .scene {width:100%;height:100%;object-fit:fill}
 .screen {position:absolute;object-fit:cover;pointer-events:none}
@@ -445,15 +443,23 @@ video.screen.playing {opacity:1}
 @supports (width:1cqh) {
   .studio-art {width:max(100%,180.27cqh)}
 }
-.studio-art video {left:75.9%;top:36.4%;width:10.9%;height:13%;filter:brightness(1.2);border-radius:6%}
-.studio-art video.playing {opacity:.82}
+.studio-art .monitor {left:75.9%;top:36.4%;width:10.9%;height:13%;filter:brightness(1.2);border-radius:6%}
+.studio-art img.monitor,.studio-art video.playing {opacity:.88}
+.studio-art:has(video.playing) img.monitor {visibility:hidden}
+.studio-art .reflection {
+  position:absolute;left:32.5%;top:32.5%;width:24%;height:46%;
+  border-radius:50%;transform:rotate(7deg) scaleX(-1);mix-blend-mode:screen;
+  opacity:.58;filter:saturate(.78) brightness(1.15);
+  -webkit-mask-image:radial-gradient(ellipse closest-side,#000 32%,#000c 64%,transparent 100%);
+  mask-image:radial-gradient(ellipse closest-side,#000 32%,#000c 64%,transparent 100%);
+}
 .studio-art::after {content:"";position:absolute;inset:36% 13% 50% 75.6%;background:#1f5ec445;filter:blur(2px)}
 /* Follow the sloped video track and preserve the editor playhead. */
 .stories-art img.screen,.timeline-films {object-fit:fill;clip-path:polygon(0 0,100% 46.4%,100% 100%,0 81.8%)}
 .stories-art::after {content:"";position:absolute;left:53.4%;top:25%;width:1px;height:16.7%;background:#78caffc9}
-.event-art {aspect-ratio:16/9}
-/* Keep the foreground bank card in front of the laptop player. */
-.event-art video {object-position:50% 27%;left:34%;top:15.25%;width:48%;height:30.3%;clip-path:polygon(0 0,100% .6%,99.5% 100%,3% 96%,.4% 61%,0 61%)}
+#c6 > .scene,.event-art {width:100%;height:auto;aspect-ratio:16/9;flex:none}
+/* Keep the foreground bank card in front of the event banner. */
+.event-art .event-poster {object-fit:contain;background:#09150f;filter:brightness(.94);left:34%;top:15.25%;width:48%;height:30.3%;clip-path:polygon(0 0,100% .6%,99.5% 100%,3% 96%,.4% 61%,0 61%)}
 .fallback {display:none}
 .fallback:target,.fallback:has(:target) {display:block;position:fixed;inset:8vh 4vw;z-index:99;overflow:auto;background:var(--studio-paper);color:var(--ink);border-radius:1.25rem;box-shadow:0 0 0 100vmax #04090d99}
 article section:has(.fallback:target),article section:has(.fallback :target) {isolation:auto;z-index:10}
@@ -534,6 +540,9 @@ article section:has(.fallback:target),article section:has(.fallback :target) {is
 }
 .story p + p {margin-top:0}
 .hero h1 {letter-spacing:-.052em;word-spacing:.035em}
+@media(max-width:700px) {
+  .story h2,.closing h2 {font-size:clamp(1.8rem,8.5vw,2.65rem)}
+}
 .story h2,.closing h2 {text-wrap:balance;letter-spacing:-.04em}
 .network-series li {font-variant-numeric:tabular-nums}
 .network-series li b {white-space:nowrap}

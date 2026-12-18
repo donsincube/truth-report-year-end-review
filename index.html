@@ -8,8 +8,8 @@
 <script>
 try { document.documentElement.dataset.theme = localStorage.getItem('report-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}
 </script>
-<script defer src="chapters.js?v=5"></script>
-<link rel="stylesheet" href="styles.css?v=4">
+<script defer src="chapters.js?v=6"></script>
+<link rel="stylesheet" href="styles.css?v=6">
 
 <style>
 /* Lead publishing card uses the report's existing colour and typography tokens. */
@@ -20,8 +20,7 @@ article > #production {grid-column:1/-1;background:var(--feature)}
 .production-intro {min-width:0;max-width:58rem;display:flex;flex-direction:column;align-items:stretch}
 .production-intro .more {align-self:flex-start;margin-top:1.5rem}
 .production-kicker {color:var(--accent)}
-#production-title {font-size:clamp(3.6rem,9vw,8rem);font-weight:900;line-height:.9;letter-spacing:-.065em;margin:1rem 0;color:var(--accent);font-variant-numeric:tabular-nums}
-#production-title span {display:block;text-wrap:balance;font-size:.48em;line-height:1.15;letter-spacing:-.04em;color:var(--ink);margin-top:.24em}
+#production-title {font-size:clamp(2rem,5vw,5rem);line-height:1.04;letter-spacing:-.04em;margin:.75rem 0;color:var(--ink);text-wrap:balance}
 .production-intro p {margin:.5rem 0 1.5rem;line-height:1.5;color:var(--copy)}
 .production-pace {display:flex;gap:clamp(1rem,4vw,3rem);padding:1.2rem 0;border-block:1px solid var(--mist)}
 .production-pace > div {display:flex;align-items:center;gap:1rem}
@@ -65,12 +64,12 @@ article > #production {grid-column:1/-1;background:var(--feature)}
 <a href="#c5" aria-label="Audience feedback">Feedback</a>
 <a href="#c6" aria-label="Products &amp; formats">Formats</a>
 <a href="#c7" aria-label="Commercial traction">Revenue</a>
-<a href="#c8" aria-label="The bottom line">Summary</a>
+<a href="#c8" aria-label="In summary">Summary</a>
 <span class="ink" aria-hidden="true"></span></nav></header>
 <div class="meter" aria-hidden="true"><div></div></div>
 <main>
 <div class="hero"><svg class="signal" aria-hidden="true" viewBox="0 0 1200 800" preserveAspectRatio="none"></svg>
-<small>South Africa · Year in review</small>
+<small>2026 · Year in review</small>
 <h1 class="headline">The year<br>
 <span class="hero-accent">in socials.</span>
 </h1>
@@ -94,9 +93,9 @@ article > #production {grid-column:1/-1;background:var(--feature)}
 <section id="production" aria-labelledby="production-title">
 <div class="production-layout">
 <div class="production-intro">
-<small class="production-kicker">01 / 09　 Content production</small>
-<h2 class="headline" id="production-title">7,790 <span>pieces of content released</span></h2>
-<p>From full interviews and video cutdowns to Reels, Stories and social posts, our team kept six social platforms publishing throughout the year.</p>
+<small class="production-kicker">01 / 09</small>
+<h2 class="headline" id="production-title">Content production</h2>
+<p>Our team released <strong>7,790 pieces of content</strong> across six social platforms, including full interviews, video cutdowns, Reels, Stories and social posts.</p>
 <div class="production-pace">
 <div><strong>156</strong> <span>Releases per week<br>Across 50 weeks</span></div>
 <div><strong>6</strong> <span>TR team members</span></div>
@@ -129,16 +128,18 @@ article > #production {grid-column:1/-1;background:var(--feature)}
 </section>
 
 <section id="c1" aria-labelledby="title1">
-<a class="studio-frame" href="https://www.youtube.com/watch?v=jlG-SmtjRvA" target="_blank" rel="noopener" aria-label="Watch New Firearm Regulations on YouTube. Opens in a new tab." title="New Firearm Regulations · YouTube">
+<a class="studio-frame" href="https://www.youtube.com/watch?v=qmvmjlyrNgg" target="_blank" rel="noopener" aria-label="Watch the Joshlin Smith case update on YouTube. Opens in a new tab." title="The Joshlin Smith case update · YouTube">
 <div class="screen-art studio-art">
 <img class="scene" width="822" height="456" loading="lazy" decoding="async" alt="" data-original="media/studio.jpg" src="media/studio.webp">
-<video class="screen" data-src="media/studio-1080p.mp4?v=2" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+<img class="screen monitor" src="media/brief-still.jpg" loading="lazy" alt="">
+<canvas class="reflection" width="256" height="256" aria-hidden="true"></canvas>
+<video class="screen monitor" data-src="media/tyron-1080p.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
 </div>
 <span class="watch-cue" aria-hidden="true">Watch full video on YouTube</span>
 </a>
 <div class="story">
-<small>02 / 09　 The year in brief</small>
-<h2 class="headline" id="title1">Reach and attention.</h2>
+<small>02 / 09</small>
+<h2 class="headline" id="title1">The year in brief</h2>
 <p>Our social channels built a combined following of 504,000 and recorded 85 million views. Our website recorded 200,000 visits and 265,000 page views. These figures reflect the available reporting periods; December is incomplete.</p>
 <a class="more" href="#tray1" aria-describedby="title1">Learn more <span aria-hidden="true">+</span></a>
 </div>
@@ -166,9 +167,9 @@ article > #production {grid-column:1/-1;background:var(--feature)}
 <span class="watch-cue" aria-hidden="true">Watch full video on YouTube</span>
 </a>
 <div class="story">
-<small>03 / 09　 The year in numbers</small>
-<h2 class="headline" id="title2">504,000</h2>
-<p>Combined followers and subscribers across our six social platforms.</p>
+<small>03 / 09</small>
+<h2 class="headline" id="title2">The year in numbers</h2>
+<p>We had <strong>504,000 followers and subscribers</strong> across our six social platforms.</p>
 <p>From 1 January to 17 December, our combined following grew by an estimated 160,000. On YouTube, our main channel grew 23.4%, compared with 22.8% for Daily Maverick and 7.8% for BizNews.</p>
 <a class="more" href="#tray2" aria-describedby="title2">Learn more <span aria-hidden="true">+</span></a>
 </div>
@@ -207,25 +208,25 @@ article > #production {grid-column:1/-1;background:var(--feature)}
 <section id="c3" aria-labelledby="title3">
 <div class="screen-art stories-art">
 <img class="scene" width="822" height="456" loading="lazy" decoding="async" alt="" data-original="media/edit.jpg" src="media/edit.webp">
-<img class="screen" loading="lazy" alt="" src="media/timeline-1080p.jpg">
+<img class="screen" loading="lazy" alt="" src="media/top-timeline.jpg">
 <div class="timeline-films" aria-hidden="true">
-<video class="screen" data-src="media/regulations-1080p.mp4?v=2" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
-<video class="screen" data-src="media/economy-1080p.mp4?v=2" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
-<video class="screen" data-src="media/government-1080p.mp4?v=2" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
-<video class="screen" data-src="media/wiese-1080p.mp4?v=2" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+<video class="screen" data-src="media/vigil-1080p.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+<video class="screen" data-src="media/wiese-1080p.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+<video class="screen" data-src="media/hunter-1080p.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+<video class="screen" data-src="media/case-update-1080p.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
 </div>
 <div class="timeline-links">
-<a class="timeline-link" href="https://www.youtube.com/watch?v=jlG-SmtjRvA" target="_blank" rel="noopener" aria-label="Watch New Firearm Regulations on YouTube. Opens in a new tab." title="New Firearm Regulations · YouTube"></a>
-<a class="timeline-link" href="https://www.youtube.com/watch?v=fSS7U3LXIn8" target="_blank" rel="noopener" aria-label="Watch Dawie Roodt on South Africa’s economy on YouTube. Opens in a new tab." title="Dawie Roodt on South Africa’s economy · YouTube"></a>
-<a class="timeline-link" href="https://www.youtube.com/watch?v=BVe6qXD4y_w" target="_blank" rel="noopener" aria-label="Watch Rob Hersov on AI in government on YouTube. Opens in a new tab." title="Rob Hersov on AI in government · YouTube"></a>
-<a class="timeline-link" href="https://www.youtube.com/watch?v=8s5x7RT9mIk" target="_blank" rel="noopener" aria-label="Watch Christo Wiese and Rob Hersov’s full interview on YouTube. Opens in a new tab." title="Christo Wiese and Rob Hersov’s full interview · YouTube"></a>
+<a class="timeline-link" href="https://www.youtube.com/watch?v=jMrKACcyvr0" target="_blank" rel="noopener" aria-label="Watch 3,000 crosses at the White House on YouTube. Opens in a new tab." title="3,000 crosses at the White House · YouTube"></a>
+<a class="timeline-link" href="https://www.youtube.com/watch?v=8s5x7RT9mIk" target="_blank" rel="noopener" aria-label="Watch Christo Wiese and Rob Hersov on YouTube. Opens in a new tab." title="Christo Wiese and Rob Hersov · YouTube"></a>
+<a class="timeline-link" href="https://www.youtube.com/watch?v=0MReK4AXCyU" target="_blank" rel="noopener" aria-label="Watch Hunter Biden Finally Speaks Out on YouTube. Opens in a new tab." title="Hunter Biden Finally Speaks Out · YouTube"></a>
+<a class="timeline-link" href="https://www.youtube.com/watch?v=qmvmjlyrNgg" target="_blank" rel="noopener" aria-label="Watch Joshlin Smith case update on YouTube. Opens in a new tab." title="Joshlin Smith case update · YouTube"></a>
 </div>
 <span class="timeline-hint" aria-hidden="true">Select a clip for the full video on YouTube</span>
 </div>
 <div class="story">
-<small>04 / 09　 Content across platforms</small>
-<h2 class="headline" id="title3">85 million</h2>
-<p>Facebook, our main YouTube channel, Instagram and TikTok recorded a combined 85 million views across formats.</p>
+<small>04 / 09</small>
+<h2 class="headline" id="title3">Content across platforms</h2>
+<p>Facebook, our main YouTube channel, Instagram and TikTok recorded a combined <strong>85 million views</strong> across formats.</p>
 <a class="more" href="#tray3" aria-describedby="title3">Learn more <span aria-hidden="true">+</span></a>
 </div>
 <div class="fallback" id="tray3" aria-labelledby="heading3">
@@ -256,8 +257,8 @@ article > #production {grid-column:1/-1;background:var(--feature)}
 <section id="c4" aria-labelledby="title4">
 <img class="scene" width="822" height="456" loading="lazy" decoding="async" alt="" data-original="media/ballot.jpg" src="media/ballot.webp">
 <div class="story">
-<small>05 / 09　 Campaigns &amp; impact · VOTE26</small>
-<h2 class="headline" id="title4">Who governs?</h2>
+<small>05 / 09</small>
+<h2 class="headline" id="title4">Campaigns &amp; impact · VOTE26</h2>
 <p>Winning the most votes was only the start. Our election coverage followed the coalition talks and what the results meant for local services.</p>
 <a class="more" href="#tray4" aria-describedby="title4">Learn more <span aria-hidden="true">+</span></a>
 </div>
@@ -289,8 +290,8 @@ article > #production {grid-column:1/-1;background:var(--feature)}
 <section id="c5" aria-labelledby="title5">
 <img class="scene" width="822" height="456" loading="lazy" decoding="async" alt="" data-original="media/feedback.jpg" src="media/feedback.webp">
 <div class="story">
-<small>06 / 09　 Audience feedback</small>
-<h2 class="headline" id="title5">Show the maths.</h2>
+<small>06 / 09</small>
+<h2 class="headline" id="title5">Audience feedback</h2>
 <p>Viewers challenged our estimates, questioned coalition deals and asked what the outcome would mean for their water, roads and refuse collection.</p>
 <a class="more" href="#tray5" aria-describedby="title5">Learn more <span aria-hidden="true">+</span></a>
 </div>
@@ -312,8 +313,8 @@ article > #production {grid-column:1/-1;background:var(--feature)}
 <section id="c6" aria-labelledby="title6">
 <img class="scene" width="1336" height="891" loading="lazy" decoding="async" alt="Protea Hotel Stellenbosch and Conference Centre" data-original="media/stellenbosch.jpg" src="media/stellenbosch.webp">
 <div class="story">
-<small>07 / 09　 October · Protea Hotel Stellenbosch</small>
-<h2 class="headline" id="title6">A live audience.</h2>
+<small>07 / 09</small>
+<h2 class="headline" id="title6">October · Protea Hotel Stellenbosch</h2>
 <p>Rob Hersov interviewed Christo Wiese in front of a ticketed audience at the Protea Hotel Stellenbosch and Conference Centre.</p>
 <a class="more" href="#tray6" aria-describedby="title6">Learn more <span aria-hidden="true">+</span></a>
 </div>
@@ -337,14 +338,13 @@ article > #production {grid-column:1/-1;background:var(--feature)}
 </div>
 </section>
 <section id="c7" aria-labelledby="title7">
-<a class="screen-art event-art" href="https://www.youtube.com/watch?v=8s5x7RT9mIk" target="_blank" rel="noopener" aria-label="Watch Christo Wiese and Rob Hersov’s full interview on YouTube. Opens in a new tab." title="Christo Wiese and Rob Hersov’s full interview · YouTube">
+<div class="screen-art event-art">
 <img class="scene" width="1200" height="675" loading="lazy" decoding="async" alt="" data-original="media/membership.jpg" src="media/membership.webp">
-<video class="screen" data-src="media/event-1080p.mp4?v=2" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
-<span class="watch-cue" aria-hidden="true">Watch full video on YouTube</span>
-</a>
+<img class="screen event-poster" width="1500" height="500" loading="lazy" decoding="async" src="media/invest-banner.webp" alt="Is now the time to invest? Truth Report Business at the Protea Hotel, Stellenbosch, 20 January 2027.">
+</div>
 <div class="story">
-<small>08 / 09　 Commercial traction</small>
-<h2 class="headline" id="title7">How the work earns</h2>
+<small>08 / 09</small>
+<h2 class="headline" id="title7">Commercial traction</h2>
 <p>Platform earnings, paid memberships and ticketed events gave the reporting several sources of income.</p>
 <a class="more" href="#tray7" aria-describedby="title7">Learn more <span aria-hidden="true">+</span></a>
 </div>
@@ -360,12 +360,11 @@ article > #production {grid-column:1/-1;background:var(--feature)}
 </div>
 </div>
 </section>
-<section id="c8">
-<img class="scene" width="822" height="456" loading="lazy" decoding="async" alt="" data-original="media/cape.jpg" src="media/cape.webp">
+<section id="c8" aria-labelledby="title8">
 <div class="closing">
-<small>09 / 09　 Truth Report · 2026</small>
-<h2 class="headline">The bottom line.</h2>
-<p>In 2026, Truth Report built scale on Facebook and held audiences for longer on YouTube. Platform earnings and the growth in paid membership show that some of that attention already translates into income. Stellenbosch showed that our journalism could also work as a ticketed product and continue to find an audience online after the event. These are distinct signs of commercial traction; the company accounts are needed to assess what they contributed to profitability.</p>
+<small>09 / 09</small>
+<h2 class="headline" id="title8">Truth Report · 2026</h2>
+<p>In summary, Truth Report reached a wider audience on Facebook and held viewers’ attention for longer on YouTube. Platform earnings and the growth in paid membership show that some of that attention already translates into income. Stellenbosch showed that our journalism could also work as a ticketed product and continue to find an audience online after the event. These are distinct signs of commercial traction; the company accounts are needed to assess what they contributed to profitability.</p>
 <p>The audience response is clearest where we can compare what people did: they watched the Wiese conversation for longer, shared some short clips more readily than others, and challenged us when they wanted a clearer argument or a wider range of perspectives. That combination of reach, willingness to spend time with the work, and active scrutiny is the strongest evidence we have of the brand’s position this year.</p>
 </div>
 </section>
