@@ -308,10 +308,10 @@ section,section + section {position:relative;isolation:isolate;overflow:hidden;m
 }
 .return:hover {background:#99cf5f}
 .return:focus-visible {outline:3px solid var(--accent)}
-#c1 .scene,#c8 .scene {height:clamp(14rem,29vw,32rem)}
+#c1 .studio-frame,#c8 .scene {height:clamp(14rem,29vw,32rem)}
 @media (min-width:901px) {
   #c1,#c8 {display:grid;grid-template-columns:1.1fr 1fr;align-items:center}
-  #c1 .scene,#c8 .scene {position:absolute;inset:0 0 0 auto;width:47%;height:100%;object-position:center}
+  #c1 .studio-frame,#c8 .scene {position:absolute;inset:0 0 0 auto;width:47%;height:100%;object-position:center}
   #c1 .story,#c8 .closing {grid-column:1}
   #c1 h2 {font-size:clamp(3rem,5vw,6rem)}
 }
@@ -427,14 +427,28 @@ dialog {max-height:calc(100vh - 2 * var(--tray-gap));max-height:calc(100dvh - 2 
   header .sections a {font-size:.78rem}
   header small {font-size:.62rem}
 }
-.scene[hidden],.missing-art .phone-scene {display:none}
+.scene[hidden],.missing-art .screen-art,.missing-art .studio-frame {display:none}
 article #c1.missing-art,article #c8.missing-art {display:block}
-.phone-scene {position:relative;display:block;aspect-ratio:822/456;overflow:hidden}
-.phone-scene .scene {width:100%;height:100%;object-fit:fill}
-video.screen {opacity:0;pointer-events:none}
+.screen-art {position:relative;display:block;aspect-ratio:822/456;overflow:hidden}
+.screen-art .scene {width:100%;height:100%;object-fit:fill}
+.screen {position:absolute;object-fit:cover;pointer-events:none}
+video.screen {opacity:0}
 video.screen.playing {opacity:1}
-.screen {position:absolute;left:44.6%;top:47.6%;width:19.4%;height:22%;object-fit:cover;transform:skewX(-2deg) rotate(1deg);border-radius:5%;background:#101419}
-#c3 .scene {height:auto;aspect-ratio:822/456}
+.phone-scene .screen {left:44.6%;top:47.6%;width:19.4%;height:22%;transform:skewX(-2deg) rotate(1deg);border-radius:5%;background:#101419}
+.studio-frame {position:relative;overflow:hidden;container-type:size}
+.studio-art {width:100%;position:absolute;left:72%;top:50%;transform:translate(-72%,-50%)}
+@supports (width:1cqh) {
+  .studio-art {width:max(100%,180.27cqh)}
+}
+.studio-art video {left:75.9%;top:36.4%;width:10.9%;height:13%;filter:blur(2px) brightness(1.35);border-radius:6%}
+.studio-art video.playing {opacity:.82}
+.studio-art::after {content:"";position:absolute;inset:36% 13% 50% 75.6%;background:#1f5ec445;filter:blur(2px)}
+/* Follow the sloped video track and preserve the editor playhead. */
+.stories-art video {left:10.85%;top:18.75%;width:71.55%;height:24%;object-fit:fill;clip-path:polygon(0 0,100% 46.4%,100% 100%,0 81.8%)}
+.stories-art::after {content:"";position:absolute;left:53.4%;top:25%;width:1px;height:16.7%;background:#78caffc9}
+.event-art {aspect-ratio:16/9}
+/* Keep the foreground bank card in front of the laptop player. */
+.event-art video {left:34%;top:15.25%;width:48%;height:30.3%;clip-path:polygon(0 0,100% .6%,99.5% 100%,3% 96%,.4% 61%,0 61%)}
 .fallback {display:none}
 .fallback:target,.fallback:has(:target) {display:block;position:fixed;inset:8vh 4vw;z-index:99;overflow:auto;background:var(--studio-paper);color:var(--ink);border-radius:1.25rem;box-shadow:0 0 0 100vmax #04090d99}
 article section:has(.fallback:target),article section:has(.fallback :target) {isolation:auto;z-index:10}

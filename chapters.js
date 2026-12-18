@@ -51,34 +51,48 @@ let current;
 const header = nav.closest('header');
 const indicator = nav.querySelector('.ink i');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const interview = document.querySelector('video.screen');
-if (interview && 'IntersectionObserver' in window) {
-  let inView = false;
-  const showStill = () => interview.classList.remove('playing');
-  function syncInterview() {
-    if (!inView || document.hidden || reducedMotion.matches) {
-      interview.pause();
-      showStill();
+// Exclude the sticky header and keep video independent of image preloading.
+let measurePlayback;
+if ('IntersectionObserver' in window) {
+  const visible = new Set();
+  function syncVideo(video) {
+    if (!visible.has(video) || document.hidden || reducedMotion.matches) {
+      video.pause();
+      video.classList.remove('playing');
       return;
     }
-    interview.muted = true;
-    if (!interview.hasAttribute('src')) interview.src = interview.dataset.src;
-    interview.play()?.catch(() => {
-      if (interview.paused) showStill();
+    video.muted = true;
+    if (!video.hasAttribute('src')) video.src = video.dataset.src;
+    video.play()?.catch(() => {
+      if (video.paused) video.classList.remove('playing');
     });
   }
-  interview.addEventListener('playing', () => {
-    if (!interview.paused) interview.classList.add('playing');
+  function updatePlayback(entries) {
+    for (const {target: video, isIntersecting} of entries) {
+      if (isIntersecting) visible.add(video);
+      else visible.delete(video);
+      syncVideo(video);
+    }
+  }
+  const videos = document.querySelectorAll('video.screen');
+  let playback, inset;
+  measurePlayback = height => {
+    if (height === inset) return;
+    inset = height;
+    playback?.disconnect();
+    playback = new IntersectionObserver(updatePlayback, {rootMargin: '-' + height + 'px 0px 0px'});
+    videos.forEach(video => playback.observe(video));
+  };
+  videos.forEach(video => {
+    video.addEventListener('playing', () => {
+      if (!video.paused) video.classList.add('playing');
+    });
+    video.addEventListener('error', () => video.classList.remove('playing'));
   });
-  interview.addEventListener('error', showStill);
-  // Keep the video separate from the images' 400px preload window.
-  new IntersectionObserver(entries => {
-    inView = entries[entries.length - 1].isIntersecting;
-    syncInterview();
-  }).observe(interview.closest('.phone-scene'));
-  document.addEventListener('visibilitychange', syncInterview);
-  reducedMotion.addEventListener?.('change', syncInterview);
-  window.addEventListener('pageshow', syncInterview);
+  const syncVisible = () => visible.forEach(syncVideo);
+  document.addEventListener('visibilitychange', syncVisible);
+  reducedMotion.addEventListener?.('change', syncVisible);
+  window.addEventListener('pageshow', syncVisible);
 }
 
 function select(index, animate = true) {
@@ -144,6 +158,7 @@ function measure() {
     if (previous && previous.top === top) previous.indices.push(index);
     else rows.push({top,indices:[index]});
   });
+  measurePlayback?.(header.offsetHeight);
   root.style.setProperty('--header-height',header.offsetHeight + 'px');
   select(Math.max(0,links.indexOf(current)),false);
   scheduleUpdate();
