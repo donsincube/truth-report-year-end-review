@@ -248,7 +248,9 @@ function select(index, animate = true) {
   const vertical = Math.abs(dy) > Math.abs(dx);
   const direction = Math.sign(vertical ? dy : dx);
   const lag = Math.min(vertical ? .2 : .26, (vertical ? 10 : box.width * .44) / distance);
-  const duration = Math.min(720, 500 + Math.sqrt(distance) * 8);
+  // Give diagonal jumps the same extra settling time as straight row changes.
+  const crossesRows = Math.abs(dy) > box.height / 2;
+  const duration = Math.min(720, 500 + Math.sqrt(distance) * 8) * (crossesRows ? 1.18 : 1.10);
   const launch = performance.now();
   function move(now) {
     const t = Math.max(0, (now - launch) / duration);
