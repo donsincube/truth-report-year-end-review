@@ -57,7 +57,6 @@ let measurePlayback, syncVisible;
 if ('IntersectionObserver' in window) {
   const visible = new Set();
   const pending = new Map();
-  const group = new Set(document.querySelectorAll('.phone-scene video, .timeline-films video'));
   const queue = new Set();
   const downloads = new Map();
   const stagger = new Map([...document.querySelectorAll('.timeline-films video')]
@@ -66,7 +65,7 @@ if ('IntersectionObserver' in window) {
     return visible.has(video) && !document.hidden && !reducedMotion.matches &&
       !document.querySelector('dialog[open]');
   }
-  // These five short clips can share a viewport. Finish each small file
+  // Up to five short clips can share a viewport. Finish each small file
   // before playback so the decoders never compete for a slow connection.
   function drainQueue() {
     while (queue.size && downloads.size < 2) {
@@ -80,7 +79,7 @@ if ('IntersectionObserver' in window) {
     downloads.set(video, controller);
     const timeout = setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetch(video.dataset.src, {signal: controller.signal});
+      const response = await fetch(video.dataset.src, {signal: controller.signal, priority: "high"});
       if (!response.ok) throw new Error('Video unavailable');
       const clip = await response.blob();
       if (downloads.get(video) !== controller || !canPlay(video)) return;
@@ -102,7 +101,7 @@ if ('IntersectionObserver' in window) {
   function startVideo(video) {
     pending.delete(video);
     if (!canPlay(video)) return;
-    if (group.has(video) && window.AbortController && window.fetch && URL.createObjectURL) {
+    if (window.AbortController && window.fetch && URL.createObjectURL) {
       queue.add(video);
       drainQueue();
     } else streamVideo(video);
